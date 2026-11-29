@@ -7,6 +7,7 @@
 - [ ] Organizar componentes e estados
 
 ## Funcionalidades
+- [x] Ecrã de entrada (login/registo visual e modo visitante — protótipo, sem autenticação real)
 - [ ] Autenticação segura
 - [ ] Perfil académico
 - [ ] Feed e publicação
