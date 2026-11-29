@@ -10,7 +10,8 @@
 - [x] Ecrã de entrada (login/registo visual e modo visitante — protótipo, sem autenticação real)
 - [ ] Autenticação segura
 - [ ] Perfil académico
-- [ ] Feed e publicação
+- [x] Feed de demonstração com pesquisa e filtros simples
+- [ ] Feed e publicação com backend e persistência
 - [ ] Comunidades e instituições
 - [ ] Biblioteca com materiais e filtros
 - [ ] Mensagens privadas
