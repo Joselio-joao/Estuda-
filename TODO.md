@@ -1,0 +1,24 @@
+# Próximas etapas
+
+## Base
+- [x] Protótipo frontend inicial
+- [ ] Rever navegação mobile e acessibilidade
+- [ ] Definir identidade visual final
+- [ ] Organizar componentes e estados
+
+## Funcionalidades
+- [ ] Autenticação segura
+- [ ] Perfil académico
+- [ ] Feed e publicação
+- [ ] Comunidades e instituições
+- [ ] Biblioteca com materiais e filtros
+- [ ] Mensagens privadas
+- [ ] Notificações
+- [ ] Progresso e ferramentas de estudo
+- [ ] Professor IA (integração real)
+
+## Infraestrutura
+- [ ] Escolher backend e base de dados
+- [ ] Implementar permissões e moderação
+- [ ] Testes automatizados
+- [ ] Preparar deploy somente quando autorizado
