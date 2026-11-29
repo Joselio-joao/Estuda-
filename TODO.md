@@ -11,6 +11,8 @@
 - [ ] Autenticação segura
 - [ ] Perfil académico
 - [x] Feed de demonstração com pesquisa e filtros simples
+- [x] Pesquisa global funcional sobre publicações demonstrativas
+- [x] Perfil de demonstração usa o nome da sessão atual
 - [ ] Feed e publicação com backend e persistência
 - [ ] Comunidades e instituições
 - [ ] Biblioteca com materiais e filtros
