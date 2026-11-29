@@ -27,3 +27,6 @@
 .auth-guest{width:100%;padding:12px;background:white;border:1px solid #e1e6ed;border-radius:8px;color:#42536b;font-weight:600}
 .auth-legal{font-size:11px;line-height:1.55;color:#929eac;text-align:center;margin-top:20px}
 @media(max-width:800px){.auth-layout{grid-template-columns:1fr}.auth-intro{display:none}.auth-form-side{min-height:100vh;padding:26px}.auth-mobile-brand{display:block}.auth-form h2{font-size:26px}}
+
+/* Feed search and empty results */
+.feed-search{margin:8px 0 15px}.feed-search input{width:100%;max-width:460px;padding:10px 12px;border:1px solid var(--line);background:white;border-radius:8px;outline:none}.feed-search input:focus{border-color:#6b8fbd}.feed-empty{padding:25px 0;color:var(--muted);font-size:14px}.post-actions button:hover{color:var(--blue)}
