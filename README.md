@@ -6,7 +6,11 @@ Plataforma académica focada em estudantes: feed, comunidades, biblioteca, mensa
 
 Abra `index.html` num navegador moderno. Para evitar limitações locais, também pode usar um servidor estático simples (ex.: `python -m http.server`).
 
-Esta base é um protótipo frontend. Autenticação, persistência, IA e integrações ainda não são serviços reais.
+Esta base é um protótipo frontend. O perfil e as publicações de demonstração são guardados localmente no navegador (localStorage); não existe sincronização entre dispositivos. Autenticação segura, backend, IA e integrações ainda não são serviços reais.
+
+## GitHub Pages
+
+Os recursos do site usam caminhos relativos (`./styles.css`, `./app.js`, `./favicon.svg`) para funcionar no endereço de projecto do GitHub Pages, incluindo repositórios publicados em subpastas.
 
 ## Estrutura
 - `index.html`: interface inicial
