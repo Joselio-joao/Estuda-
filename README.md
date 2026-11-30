@@ -1,6 +1,6 @@
-# Estuda+ — protótipo inicial
+# Estuda+ — protótipo académico
 
-Plataforma académica focada em estudantes: feed, comunidades, biblioteca, mensagens, perfil e ferramentas de aprendizagem.
+Plataforma académica focada em estudantes, com página inicial renovada, feed, comunidades, biblioteca pesquisável, interfaces demonstrativas de mensagens, perfil e registo local de sessões de estudo.
 
 ## Executar localmente
 
