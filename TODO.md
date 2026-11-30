@@ -13,6 +13,7 @@
 - [x] Feed de demonstração com pesquisa e filtros simples
 - [x] Pesquisa global funcional sobre publicações demonstrativas
 - [x] Perfil de demonstração usa o nome da sessão atual
+- [x] Persistência local de demonstração para perfil e publicações (localStorage)
 - [ ] Feed e publicação com backend e persistência
 - [ ] Comunidades e instituições
 - [ ] Biblioteca com materiais e filtros
