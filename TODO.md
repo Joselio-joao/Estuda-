@@ -2,6 +2,10 @@
 
 ## Base
 - [x] Protótipo frontend inicial
+- [x] Reestruturar página inicial com destaque académico e atalhos
+- [x] Redesenhar visual responsivo com composição mais limpa
+- [x] Expandir comunidades, biblioteca, mensagens demonstrativas e progresso local
+- [x] Implementar pesquisa de materiais e registo local de sessões
 - [ ] Rever navegação mobile e acessibilidade
 - [ ] Definir identidade visual final
 - [ ] Organizar componentes e estados
@@ -15,7 +19,8 @@
 - [x] Perfil de demonstração usa o nome da sessão atual
 - [x] Persistência local de demonstração para perfil e publicações (localStorage)
 - [ ] Feed e publicação com backend e persistência
-- [ ] Comunidades e instituições
+- [x] Comunidades (interface e participação demonstrativa)
+- [ ] Comunidades e instituições reais
 - [ ] Biblioteca com materiais e filtros
 - [ ] Mensagens privadas
 - [ ] Notificações
