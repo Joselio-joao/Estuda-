@@ -1,65 +1,53 @@
 <!doctype html>
 <html lang="pt-AO">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102d67">
-  <meta name="description" content="Estuda+ — plataforma académica para aprender, partilhar e evoluir em Angola.">
-  <title>Estuda+ | Plataforma académica</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261202-1"><script src="./app.js?v=20261202-1" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="Estuda+ — aprende, partilha e evolui com a comunidade académica.">
+<title>Estuda+ | Comunidade académica</title>
+<link rel="stylesheet" href="./styles.css?v=20261202-3">
+<script src="./app.js?v=20261202-3" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#view-root">Saltar para o conteúdo</a>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="Menu principal">
-      <a class="brand" href="#inicio" data-nav="inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Estuda<span class="brand-plus">+</span></span></a>
-      <button class="school-switch" type="button"><span class="school-icon">UA</span><span><strong>Minha escola</strong><small>Universidade · Angola</small></span><span class="chevron">⌄</span></button>
-      <div class="side-label">MENU PRINCIPAL</div>
-      <nav class="side-nav" aria-label="Navegação da aplicação">
-        <button class="nav-item active" data-view="inicio"><span class="nav-ico">⌂</span>Início</button>
-        <button class="nav-item" data-view="explorar"><span class="nav-ico">⌕</span>Explorar</button>
-        <button class="nav-item" data-view="estrutura"><span class="nav-ico">▦</span>Estrutura</button>
-        <button class="nav-item" data-view="comunidades"><span class="nav-ico">♧</span>Comunidades<span class="nav-count">3</span></button>
-        <button class="nav-item" data-view="aprender"><span class="nav-ico">✳</span>Aprender <span class="ai-tag">IA</span></button>
-        <button class="nav-item" data-view="biblioteca"><span class="nav-ico">▤</span>Biblioteca</button>
-      </nav>
-      <div class="side-label side-label-gap">A TUA CONTA</div>
-      <nav class="side-nav" aria-label="Conta e ferramentas">
-        <button class="nav-item" data-view="mensagens"><span class="nav-ico">▱</span>Mensagens<span class="message-dot"></span></button>
-        <button class="nav-item" data-view="instituicoes"><span class="nav-ico">⌂</span>Instituições</button>
-        <button class="nav-item" data-view="progresso"><span class="nav-ico">◴</span>Progresso</button>
-        <button class="nav-item" data-view="notificacoes"><span class="nav-ico">♧</span>Notificações</button>
-        <button class="nav-item" data-view="definicoes"><span class="nav-ico">⚙</span>Definições</button>
-      </nav>
-      <div class="side-spacer"></div>
-      <div class="sidebar-promo"><span class="promo-spark">✳</span><strong>Um passo de cada vez.</strong><p>Hoje também é um bom dia para aprender algo novo.</p><button data-view="progresso">Ver o meu progresso <span>↗</span></button></div>
-      <button class="profile-mini" data-view="perfil"><span class="avatar avatar-blue">CM</span><span><strong>Carlos Mendes</strong><small>Estudante · 12.º Ano</small></span><span class="more">···</span></button>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">✦</span><b>Estuda<span class="brand-plus">+</span></b></div>
-        <div class="breadcrumb"><span>Estuda+</span><span class="crumb-sep">/</span><strong id="page-breadcrumb">Início</strong></div>
-        <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Pesquisar no Estuda+"><kbd>⌘ K</kbd></label>
-        <div class="top-actions"><button class="icon-button notification-button" aria-label="Notificações" data-view="notificacoes">♧<i></i></button><button class="top-avatar" aria-label="Abrir perfil" data-view="perfil">CM</button></div>
-      </header>
-      <div class="app-body"><main id="view-root" class="view-root" tabindex="-1" aria-live="polite">
-        <div class="page-heading"><div><h1>O teu espaço académico</h1><p>Aprende, partilha e acompanha o teu percurso.</p></div></div>
-        <section class="home-intro"><div><p class="home-kicker">ESTUDA+ · COMUNIDADE ACADÉMICA</p><h2>Aprender é um processo.<br><span>Vamos fazê-lo juntos.</span></h2><p>Encontra conteúdos, coloca dúvidas e transforma curiosidade em prática.</p><button class="primary" data-view="explorar">Explorar comunidade →</button></div><div class="home-mark" aria-hidden="true">E<span>+</span></div></section>
-        <div class="home-section-head"><div><h2>Mapa da plataforma</h2><p>Conhece as áreas do Estuda+ e o que cada uma faz.</p></div><button class="text-action" data-view="estrutura">Ver estrutura →</button></div>
-        <section class="home-quick"><button data-view="aprender"><span class="quick-index">01</span><strong>Professor IA</strong><small>Explora um tema</small><span class="quick-arrow">↗</span></button><button data-view="biblioteca"><span class="quick-index">02</span><strong>Biblioteca</strong><small>Materiais de estudo</small><span class="quick-arrow">↗</span></button><button data-view="progresso"><span class="quick-index">03</span><strong>Progresso</strong><small>Organiza a tua rotina</small><span class="quick-arrow">↗</span></button></section>
-        <div class="home-section-head"><div><h2>Da comunidade</h2><p>Ideias, perguntas e partilhas de estudantes.</p></div><button class="text-action" data-view="explorar">Ver tudo →</button></div>
-        <div class="composer"><div class="composer-row"><span class="avatar avatar-blue">E+</span><input id="composer-text" placeholder="O que estás a aprender hoje?"></div><div class="composer-actions"><button data-action="create">＋ Publicação</button><button data-action="attach">▤ Apontamentos</button><button data-action="question">? Pergunta</button></div></div>
-        <div class="tabs"><button class="active" data-filter="all">Para ti</button><button data-filter="following">A seguir</button><button data-filter="school">Escola</button><button data-filter="class">Classe</button><button data-filter="area">Área</button></div>
-        <article class="post"><div class="post-head"><span class="avatar avatar-blue">AP</span><div class="post-meta"><strong>Ana Paula</strong><small>há 18 min · Angola</small></div></div><p>Alguém tem uma boa explicação sobre a segunda lei de Newton? Estou a organizar apontamentos para a prova.</p><div class="post-tags">#Física #12Ano</div><div class="post-actions"><button data-view="explorar">Ver publicação</button></div></article>
-        <article class="post"><div class="post-head"><span class="avatar avatar-blue">GM</span><div class="post-meta"><strong>Grupo de Matemática</strong><small>há 1 h · Angola</small></div></div><p>Partilhámos uma sequência de exercícios de funções. Praticar juntos ajuda a perceber onde estão as dúvidas.</p><div class="post-tags">#Matemática #Estudo</div></article>
-      </main><aside id="context-panel" class="context-panel" aria-label="Painel de contexto"><div class="context-section"><h3>Comunidades activas</h3><p>Partilha dúvidas e aprende com pessoas da tua área.</p><div class="context-link" data-view="comunidades">Matemática 12.º <span>↗</span></div><div class="context-link" data-view="comunidades">Ciência & Engenharia <span>↗</span></div><div class="context-link" data-view="comunidades">Preparação universitária <span>↗</span></div></div><div class="context-section"><h3>Continua a aprender</h3><p>Guarda materiais e cria uma rotina que funcione para ti.</p><div class="context-link" data-view="biblioteca">Abrir biblioteca <span>↗</span></div><div class="context-link" data-view="progresso">Ver progresso <span>↗</span></div></div></aside></div>
-    </div>
-  </div>
-  <nav class="mobile-nav" aria-label="Navegação móvel">
-    <button class="mobile-nav-item active" data-view="inicio"><span>⌂</span>Início</button><button class="mobile-nav-item" data-view="comunidades"><span>♧</span>Comunidades</button><button class="mobile-create" data-action="create" aria-label="Criar publicação">＋</button><button class="mobile-nav-item" data-view="aprender"><span>✳</span>Aprender</button><button class="mobile-nav-item" data-view="perfil"><span>◉</span>Perfil</button>
-  </nav>
-  <div id="modal-root"></div><div id="toast" class="toast" role="status" aria-live="polite"></div><div class="prototype-ribbon">Protótipo interactivo <span>·</span> dados de demonstração</div>
+<div class="app">
+<aside class="sidebar">
+<a class="brand" href="#inicio" data-view="inicio"><span class="brand-symbol">E<span>+</span></span><span>Estuda<span class="brand-plus">+</span></span></a>
+<p class="nav-caption">ESPAÇO ACADÉMICO</p>
+<nav class="side-nav" aria-label="Navegação principal">
+<button class="nav-link active" data-view="inicio"><span>⌂</span>Início</button>
+<button class="nav-link" data-view="explorar"><span>⌕</span>Explorar</button>
+<button class="nav-link" data-view="comunidades"><span>♧</span>Comunidades</button>
+<button class="nav-link" data-view="aprender"><span>✳</span>Professor IA</button>
+<button class="nav-link" data-view="biblioteca"><span>▤</span>Biblioteca</button>
+<button class="nav-link" data-view="mensagens"><span>▱</span>Mensagens</button>
+<button class="nav-link" data-view="progresso"><span>◷</span>Progresso</button>
+</nav>
+<p class="nav-caption second-caption">A TUA CONTA</p>
+<nav class="side-nav"><button class="nav-link" data-view="perfil"><span>◉</span>Perfil</button><button class="nav-link" data-view="definicoes"><span>⚙</span>Definições</button></nav>
+<div class="sidebar-note"><strong>Aprender fazendo.</strong><p>Na vida e nos estudos, aprende-se praticando.</p></div>
+</aside>
+<div class="main-column">
+<header class="topbar"><a class="mobile-brand" href="#inicio" data-view="inicio">Estuda<span>+</span></a><div class="crumb">Estuda+ <span>/</span> <strong id="current-page">Início</strong></div><label class="search"><span>⌕</span><input id="search-all" type="search" placeholder="Pesquisar no Estuda+"></label><button class="avatar-button" data-view="perfil" aria-label="Abrir perfil">EJ</button></header>
+<main id="content" tabindex="-1">
+<section class="welcome"><div><p class="eyebrow">A TUA COMUNIDADE ACADÉMICA</p><h1>Aprender é um processo.<br><span>Vamos fazê-lo juntos.</span></h1><p class="lead">Descobre ideias, partilha conhecimento e constrói o teu percurso académico.</p><button class="button primary" data-view="explorar">Explorar comunidade <span>→</span></button></div><div class="welcome-mark" aria-hidden="true">E<span>+</span></div></section>
+<div class="section-heading"><div><h2>O teu espaço de aprendizagem</h2><p>Ferramentas para estudar, descobrir e evoluir.</p></div></div>
+<section class="feature-grid">
+<button class="feature" data-view="aprender"><span class="feature-number">01</span><strong>Professor IA</strong><small>Explica temas e esclarece dúvidas.</small><span class="feature-arrow">↗</span></button>
+<button class="feature" data-view="biblioteca"><span class="feature-number">02</span><strong>Biblioteca</strong><small>Encontra materiais e apontamentos.</small><span class="feature-arrow">↗</span></button>
+<button class="feature" data-view="progresso"><span class="feature-number">03</span><strong>Progresso</strong><small>Organiza o teu tempo de estudo.</small><span class="feature-arrow">↗</span></button>
+</section>
+<div class="section-heading feed-heading"><div><h2>Da comunidade</h2><p>O conhecimento cresce quando é partilhado.</p></div><button class="text-link" data-view="explorar">Ver publicações →</button></div>
+<section class="composer"><div class="composer-top"><span class="avatar">EJ</span><input id="post-input" placeholder="O que estás a aprender hoje?"></div><div class="composer-bottom"><span>Partilha uma dúvida, ideia ou descoberta.</span><button class="button primary small" id="publish-post">Publicar</button></div></section>
+<div class="feed" id="feed">
+<article class="post"><div class="post-author"><span class="avatar">AP</span><div><strong>Ana Paula</strong><small>Estudante · há 18 min</small></div></div><p>Estou a rever as leis de Newton. Que métodos usam para relacionar a teoria com exercícios práticos?</p><div class="post-footer"><span>Física · 12.º ano</span><button data-action="like">♡ Gostar</button></div></article>
+<article class="post"><div class="post-author"><span class="avatar">CE</span><div><strong>Ciência & Engenharia</strong><small>Comunidade · há 1 h</small></div></div><p>Esta semana vamos partilhar recursos de matemática, física e tecnologia para preparar os próximos desafios.</p><div class="post-footer"><span>Ciência · Comunidade</span><button data-view="comunidades">Ver comunidade →</button></div></article>
+</div>
+</main>
+<footer>Estuda+ <span>·</span> Protótipo inicial interactivo</footer>
+</div>
+</div>
+<nav class="mobile-nav" aria-label="Navegação móvel"><button class="active" data-view="inicio"><span>⌂</span>Início</button><button data-view="comunidades"><span>♧</span>Comunidades</button><button class="create-button" id="focus-composer" aria-label="Criar publicação">＋</button><button data-view="aprender"><span>✳</span>Aprender</button><button data-view="perfil"><span>◉</span>Perfil</button></nav>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
