@@ -18,33 +18,37 @@ function render(view){if(!labels[view])view="inicio";pageTitle.textContent=label
 function homeMarkup(){return document.querySelector("#home-original")?.innerHTML||""}
 const originalHome=content.innerHTML;
 function restoreHome(){content.innerHTML=originalHome}
-document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav){e.preventDefault();const v=nav.dataset.view; if(v==="inicio")restoreHome();else{const p=views[v];if(!p)return;content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[v].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2];pageTitle.textContent=labels[v]}document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));content.focus({preventScroll:true});return}
+document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav){e.preventDefault();const v=nav.dataset.view; if(v==="inicio")restoreHome();else{const p=views[v];if(!p)return;content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[v].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2];pageTitle.textContent=labels[v]}document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));applySearch();content.focus({preventScroll:true});return}
 const action=e.target.closest("[data-action]")?.dataset.action;if(action==="like"){e.target.closest("button").textContent="♥ Gostaste";notify("Publicação adicionada aos teus gostos.");}if(action==="join"){e.target.textContent="A participar";e.target.disabled=true;notify("Comunidade adicionada à tua lista.");}if(action==="ask-ai"){const q=document.getElementById("ai-question")?.value.trim();document.getElementById("ai-feedback").textContent=q?"Pergunta preparada. A ligação ao Professor IA será adicionada numa próxima fase.":"Escreve primeiro a tua pergunta.";}});
 const composer=document.getElementById("post-input");document.getElementById("publish-post").addEventListener("click",()=>{const value=composer.value.trim();if(!value){notify("Escreve algo antes de publicar.");return}const post=document.createElement("article");post.className="post";post.innerHTML="<div class='post-author'><span class='avatar'>EJ</span><div><strong>Estudante Estuda+</strong><small>Agora · Neste dispositivo</small></div></div>";const p=document.createElement("p");p.textContent=value;post.appendChild(p);document.getElementById("feed").prepend(post);composer.value="";try{const old=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");old.unshift(value);localStorage.setItem("estuda-plus-posts",JSON.stringify(old.slice(0,30)))}catch{}notify("Publicação adicionada.");});
 document.getElementById("focus-composer").addEventListener("click",()=>{document.getElementById("post-input").focus();window.scrollTo({top:document.getElementById("post-input").getBoundingClientRect().top+window.scrollY-100,behavior:"smooth"})});
 let seconds=1500,interval=null,endAt=0;function paint(){const el=document.getElementById("timer");if(el)el.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-action]")?.dataset.action;if(a==="start"&&!interval){endAt=Date.now()+seconds*1000;interval=setInterval(()=>{seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));paint();if(!seconds){clearInterval(interval);interval=null;const st=document.getElementById("timer-status");if(st)st.textContent="Tempo concluído. Faz uma pausa.";notify("Sessão de foco concluída.")}},250);document.getElementById("timer-status").textContent="Sessão em andamento."}if(a==="pause"&&interval){seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));clearInterval(interval);interval=null;paint();document.getElementById("timer-status").textContent="Sessão pausada."}if(a==="reset"){clearInterval(interval);interval=null;seconds=1500;paint();const st=document.getElementById("timer-status");if(st)st.textContent="Temporizador reiniciado."}if(a==="complete"){let n=Number(localStorage.getItem("estuda-plus-sessions")||0)+1;localStorage.setItem("estuda-plus-sessions",String(n));const count=document.getElementById("session-count");if(count)count.textContent=n;notify("Sessão registada.")}if(a==="clear"){localStorage.removeItem("estuda-plus-posts");notify("Publicações locais removidas.");}});
 const searchInput=document.getElementById("search-all");
+let searchStatus=null;
+function applySearch(){
+  if(!searchInput||!searchStatus)return;
+  const query=searchInput.value.trim().toLocaleLowerCase("pt");
+  const items=[...content.querySelectorAll(".post, .feature")];
+  let visible=0;
+  items.forEach(item=>{
+    const match=!query||item.textContent.toLocaleLowerCase("pt").includes(query);
+    item.hidden=!match;
+    if(match) visible++;
+  });
+  searchStatus.hidden=!query;
+  searchStatus.textContent=query?(visible?visible+" resultado(s) nesta página.":"Nenhum resultado nesta página."):"";
+}
 if(searchInput){
   searchInput.setAttribute("aria-label","Pesquisar nesta página");
   searchInput.placeholder="Pesquisar nesta página";
-  const searchStatus=document.createElement("p");
+  searchStatus=document.createElement("p");
   searchStatus.className="search-status";
   searchStatus.setAttribute("role","status");
   searchStatus.setAttribute("aria-live","polite");
   searchStatus.hidden=true;
   searchInput.closest(".search").insertAdjacentElement("afterend",searchStatus);
-  searchInput.addEventListener("input",()=>{
-    const query=searchInput.value.trim().toLocaleLowerCase("pt");
-    const items=[...content.querySelectorAll(".post, .feature")];
-    let visible=0;
-    items.forEach(item=>{
-      const match=!query||item.textContent.toLocaleLowerCase("pt").includes(query);
-      item.hidden=!match;
-      if(match) visible++;
-    });
-    searchStatus.hidden=!query;
-    searchStatus.textContent=query?(visible?visible+" resultado(s) nesta página.":"Nenhum resultado nesta página."):"";
-  });
+  searchInput.addEventListener("input",applySearch);
+  applySearch();
 }
 try{const saved=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");saved.reverse().forEach(value=>{const post=document.createElement("article");post.className="post";const p=document.createElement("p");p.textContent=value;post.appendChild(p);document.getElementById("feed").prepend(post)})}catch{}
