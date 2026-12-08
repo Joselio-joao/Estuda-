@@ -17,7 +17,28 @@ function notify(message){toast.textContent=message;toast.classList.add("show");c
 function render(view){if(!labels[view])view="inicio";pageTitle.textContent=labels[view];document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="inicio"){content.innerHTML=document.getElementById("home-template")?.innerHTML||homeMarkup();}else{const p=views[view];content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[view].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2]}content.focus({preventScroll:true});}
 function homeMarkup(){return document.querySelector("#home-original")?.innerHTML||""}
 const originalHome=content.innerHTML;
-function restoreHome(){content.innerHTML=originalHome}
+function restoreHome(){
+  content.innerHTML=originalHome;
+  restoreSavedPosts();
+}
+function restoreSavedPosts(){
+  const feed=document.getElementById("feed");
+  if(!feed)return;
+  try{
+    const saved=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");
+    saved.slice(0,30).forEach(value=>{
+      const post=document.createElement("article");
+      post.className="post";
+      const author=document.createElement("div");
+      author.className="post-author";
+      author.innerHTML="<span class='avatar'>EJ</span><div><strong>Estudante Estuda+</strong><small>Guardado neste dispositivo</small></div>";
+      const p=document.createElement("p");
+      p.textContent=String(value);
+      post.append(author,p);
+      feed.appendChild(post);
+    });
+  }catch(error){notify("Não foi possível recuperar as publicações guardadas.");}
+}
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav){e.preventDefault();const v=nav.dataset.view; if(v==="inicio")restoreHome();else{const p=views[v];if(!p)return;content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[v].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2];pageTitle.textContent=labels[v]}document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));applySearch();content.focus({preventScroll:true});return}
 const action=e.target.closest("[data-action]")?.dataset.action;if(action==="like"){e.target.closest("button").textContent="♥ Gostaste";notify("Publicação adicionada aos teus gostos.");}if(action==="join"){e.target.textContent="A participar";e.target.disabled=true;notify("Comunidade adicionada à tua lista.");}if(action==="ask-ai"){const q=document.getElementById("ai-question")?.value.trim();document.getElementById("ai-feedback").textContent=q?"Pergunta preparada. A ligação ao Professor IA será adicionada numa próxima fase.":"Escreve primeiro a tua pergunta.";}});
 const composer=document.getElementById("post-input");document.getElementById("publish-post").addEventListener("click",()=>{const value=composer.value.trim();if(!value){notify("Escreve algo antes de publicar.");return}const post=document.createElement("article");post.className="post";post.innerHTML="<div class='post-author'><span class='avatar'>EJ</span><div><strong>Estudante Estuda+</strong><small>Agora · Neste dispositivo</small></div></div>";const p=document.createElement("p");p.textContent=value;post.appendChild(p);document.getElementById("feed").prepend(post);composer.value="";try{const old=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");old.unshift(value);localStorage.setItem("estuda-plus-posts",JSON.stringify(old.slice(0,30)))}catch{}notify("Publicação adicionada.");});
@@ -51,4 +72,4 @@ if(searchInput){
   searchInput.addEventListener("input",applySearch);
   applySearch();
 }
-try{const saved=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");saved.reverse().forEach(value=>{const post=document.createElement("article");post.className="post";const p=document.createElement("p");p.textContent=value;post.appendChild(p);document.getElementById("feed").prepend(post)})}catch{}
+restoreSavedPosts();
