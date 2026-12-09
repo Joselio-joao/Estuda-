@@ -129,3 +129,70 @@
   .mobile-nav button,.mobile-nav button svg{transition:none}
   .mobile-nav button.active::before{animation:none}
 }
+
+
+/* Estuda+ feed layout: content-led sections and separators, not nested cards. */
+:root{--feed-divider:#e5e9ef;--feed-muted:#66758b}
+body{background:#f7f8fa}
+.main-column{background:#fff}
+main{background:#fff}
+.welcome{
+  min-height:0;background:transparent;border-radius:0;padding:30px 0 28px;
+  border-bottom:1px solid var(--feed-divider);overflow:visible
+}
+.welcome-mark{display:none}
+.welcome h1{max-width:720px}
+.welcome .button{margin-top:2px}
+.section-heading{margin:26px 0 13px}
+.feature-grid{gap:0;border-top:1px solid var(--feed-divider)}
+.feature{
+  min-height:112px;background:transparent;border:0;border-bottom:1px solid var(--feed-divider);
+  border-radius:0;padding:17px 42px 17px 5px;box-shadow:none;transform:none!important
+}
+.feature:hover{background:#fafbfd;border-color:var(--feed-divider)}
+.feature-number{font-size:10px}
+.feature-arrow{right:8px;top:50%;transform:translateY(-50%)}
+.composer,.post{
+  background:transparent;border:0;border-bottom:1px solid var(--feed-divider);
+  border-radius:0;box-shadow:none
+}
+.composer{padding:18px 0}
+.post{padding:20px 0}
+.feed{display:block;margin-top:0}
+.feed .post + .post{border-top:0}
+.composer-bottom{border-top:1px solid var(--feed-divider)}
+.post-footer{border-top:1px solid var(--feed-divider)}
+.post:hover{background:transparent}
+.page-heading{padding-bottom:20px;border-bottom:1px solid var(--feed-divider)}
+.simple-list{display:block}
+.simple-list .post{padding:20px 0}
+.simple-list .post + .post{border-top:0}
+#content>.page-heading + .post{padding:20px 0}
+@media(min-width:641px){
+  main{padding-top:32px}
+  .welcome{margin-bottom:0}
+  .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feature{border-right:1px solid var(--feed-divider);padding-left:16px}
+  .feature:last-child{border-right:0}
+}
+@media(max-width:640px){
+  body{background:#fff}
+  .topbar{background:#fff;border-bottom:1px solid var(--feed-divider)}
+  main{padding:14px 16px 150px}
+  .welcome{padding:20px 0 23px;border-radius:0}
+  .welcome h1{font-size:25px;letter-spacing:-.8px}
+  .lead{margin:10px 0 16px}
+  .section-heading{margin:23px 0 10px}
+  .feature-grid{grid-template-columns:1fr}
+  .feature{min-height:82px;padding:13px 35px 13px 2px;gap:5px}
+  .feed-heading{margin-top:26px}
+  .composer{padding:15px 0}
+  .composer-top input{height:42px;background:#f0f2f5;border-radius:22px;padding:0 15px}
+  .composer-bottom{margin:12px 0 0;padding-top:10px}
+  .post{padding:17px 0}
+  .post>p{font-size:14px;line-height:1.55;color:#1c1e21}
+  .post-author strong{color:#1c1e21}
+  .post-footer{padding-top:10px}
+  .simple-list .post{padding:17px 0}
+  .mobile-nav{background:rgba(255,255,255,.98)}
+}
