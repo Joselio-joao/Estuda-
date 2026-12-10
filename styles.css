@@ -387,3 +387,9 @@ button:disabled{cursor:default;opacity:.65}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Fallback notice and accessible feed reaction state */
+.noscript-note{margin:0;padding:10px 18px;background:#f1f3f6;color:#4c5b70;border-bottom:1px solid var(--line);font-size:12px;text-align:center}
+.post-footer button[aria-pressed="true"]{color:#294b7b;font-weight:700}
+.post-footer button:focus-visible{outline:2px solid #8da2bf;outline-offset:2px}
