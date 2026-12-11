@@ -12,24 +12,24 @@
 <body>
 <noscript><p class="noscript-note">O Estuda+ apresenta o conteúdo principal sem JavaScript, mas algumas interações precisam dele para funcionar.</p></noscript>
 <div class="app">
-<aside class="sidebar">
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div><aside class="sidebar" id="primary-sidebar" aria-label="Navegação principal">
 <a class="brand" href="#inicio" data-view="inicio"><span class="brand-symbol">E<span>+</span></span><span>Estuda<span class="brand-plus">+</span></span></a>
 <p class="nav-caption">ESPAÇO ACADÉMICO</p>
 <nav class="side-nav" aria-label="Navegação principal">
-<button class="nav-link active" data-view="inicio"><span>⌂</span>Início</button>
-<button class="nav-link" data-view="explorar"><span>⌕</span>Explorar</button>
-<button class="nav-link" data-view="comunidades"><span>♧</span>Comunidades</button>
-<button class="nav-link" data-view="aprender"><span>✳</span>Professor IA</button>
-<button class="nav-link" data-view="biblioteca"><span>▤</span>Biblioteca</button>
-<button class="nav-link" data-view="mensagens"><span>▱</span>Mensagens</button>
-<button class="nav-link" data-view="progresso"><span>◷</span>Progresso</button>
+<button class="nav-link active" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+<button class="nav-link" data-view="explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5M10.5 8.5v5"/></svg>Explorar</button>
+<button class="nav-link" data-view="comunidades"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M16 4.8a3.5 3.5 0 0 1 0 6.4M17 14h1a4 4 0 0 1 4 4v2"/></svg>Comunidades</button>
+<button class="nav-link" data-view="aprender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 16v5M16.5 18.5h5"/></svg>Professor IA</button>
+<button class="nav-link" data-view="biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22zM4 4.5v15A2.5 2.5 0 0 1 6.5 17H20M8 6h8M8 9h8"/></svg>Biblioteca</button>
+<button class="nav-link" data-view="mensagens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/></svg>Mensagens</button>
+<button class="nav-link" data-view="progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9l6 3M21 12a9 9 0 1 1-9-9"/></svg>Progresso</button>
 </nav>
 <p class="nav-caption second-caption">A TUA CONTA</p>
-<nav class="side-nav"><button class="nav-link" data-view="perfil"><span>◉</span>Perfil</button><button class="nav-link" data-view="definicoes"><span>⚙</span>Definições</button></nav>
+<nav class="side-nav"><button class="nav-link" data-view="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</button><button class="nav-link" data-view="definicoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"/></svg>Definições</button></nav>
 <div class="sidebar-note"><strong>Aprender fazendo.</strong><p>Na vida e nos estudos, aprende-se praticando.</p></div>
 </aside>
 <div class="main-column">
-<header class="topbar"><a class="mobile-brand" href="#inicio" data-view="inicio">Estuda<span>+</span></a><div class="crumb">Estuda+ <span>/</span> <strong id="current-page">Início</strong></div><label class="search"><span>⌕</span><input id="search-all" type="search" placeholder="Pesquisar no Estuda+"></label><button class="avatar-button" data-view="perfil" aria-label="Abrir perfil">EJ</button></header>
+<header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir navegação" aria-controls="primary-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="mobile-brand" href="#inicio" data-view="inicio">Estuda<span>+</span></a><div class="crumb">Estuda+ <span>/</span> <strong id="current-page">Início</strong></div><label class="search"><span>⌕</span><input id="search-all" type="search" placeholder="Pesquisar no Estuda+"></label><button class="avatar-button" data-view="perfil" aria-label="Abrir perfil">EJ</button></header>
 <main id="content" tabindex="-1">
 <section class="dashboard-intro">
   <div><p class="eyebrow">O TEU ESPAÇO ACADÉMICO</p><h1>Bom estudo.<br><span>Vamos avançar?</span></h1><p class="lead">Organiza o teu percurso, encontra materiais e aprende com outras pessoas.</p></div>
