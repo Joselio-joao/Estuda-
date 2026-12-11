@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f7f8fa">
 <meta name="description" content="Estuda+ — aprende, partilha e evolui com a comunidade académica.">
 <title>Estuda+ | Comunidade académica</title>
-<link rel="stylesheet" href="./styles.css?v=20261211-studyplanner1">
-<script src="./app.js?v=20261211-studyplanner1" defer></script>
+<link rel="stylesheet" href="./styles.css?v=20261211-wireframeux1">
+<script src="./app.js?v=20261211-wireframeux1" defer></script>
 </head>
 <body>
 <noscript><p class="noscript-note">O Estuda+ apresenta o conteúdo principal sem JavaScript, mas algumas interações precisam dele para funcionar.</p></noscript>
@@ -31,19 +31,40 @@
 <div class="main-column">
 <header class="topbar"><a class="mobile-brand" href="#inicio" data-view="inicio">Estuda<span>+</span></a><div class="crumb">Estuda+ <span>/</span> <strong id="current-page">Início</strong></div><label class="search"><span>⌕</span><input id="search-all" type="search" placeholder="Pesquisar no Estuda+"></label><button class="avatar-button" data-view="perfil" aria-label="Abrir perfil">EJ</button></header>
 <main id="content" tabindex="-1">
-<section class="welcome"><div><p class="eyebrow">A TUA COMUNIDADE ACADÉMICA</p><h1>Aprender é um processo.<br><span>Vamos fazê-lo juntos.</span></h1><p class="lead">Descobre ideias, partilha conhecimento e constrói o teu percurso académico.</p><button class="button primary" data-view="explorar">Explorar comunidade <span>→</span></button></div><div class="welcome-mark" aria-hidden="true">E<span>+</span></div></section>
-<div class="section-heading"><div><h2>O teu espaço de aprendizagem</h2><p>Ferramentas para estudar, descobrir e evoluir.</p></div></div>
-<section class="feature-grid">
-<button class="feature" data-view="aprender"><span class="feature-number">01</span><strong>Professor IA</strong><small>Explica temas e esclarece dúvidas.</small><span class="feature-arrow">↗</span></button>
-<button class="feature" data-view="biblioteca"><span class="feature-number">02</span><strong>Biblioteca</strong><small>Encontra materiais e apontamentos.</small><span class="feature-arrow">↗</span></button>
-<button class="feature" data-view="progresso"><span class="feature-number">03</span><strong>Progresso</strong><small>Organiza o teu tempo de estudo.</small><span class="feature-arrow">↗</span></button>
+<section class="dashboard-intro">
+  <div><p class="eyebrow">O TEU ESPAÇO ACADÉMICO</p><h1>Bom estudo.<br><span>Vamos avançar?</span></h1><p class="lead">Organiza o teu percurso, encontra materiais e aprende com outras pessoas.</p></div>
+  <button class="dashboard-profile" data-view="perfil" aria-label="Abrir perfil">EJ</button>
 </section>
-<div class="section-heading feed-heading"><div><h2>Da comunidade</h2><p>O conhecimento cresce quando é partilhado.</p></div><button class="text-link" data-view="explorar">Ver publicações →</button></div>
-<section class="composer"><div class="composer-top"><span class="avatar">EJ</span><input id="post-input" placeholder="O que estás a aprender hoje?"></div><div class="composer-bottom"><span>Partilha uma dúvida, ideia ou descoberta.</span><button class="button primary small" id="publish-post">Publicar</button></div></section>
-<div class="feed" id="feed">
-<article class="post"><div class="post-author"><span class="avatar">AP</span><div><strong>Ana Paula</strong><small>Estudante · há 18 min</small></div></div><p>Estou a rever as leis de Newton. Que métodos usam para relacionar a teoria com exercícios práticos?</p><div class="post-footer"><span>Física · 12.º ano</span><button data-action="like">♡ Gostar</button></div></article>
-<article class="post"><div class="post-author"><span class="avatar">CE</span><div><strong>Ciência & Engenharia</strong><small>Comunidade · há 1 h</small></div></div><p>Esta semana vamos partilhar recursos de matemática, física e tecnologia para preparar os próximos desafios.</p><div class="post-footer"><span>Ciência · Comunidade</span><button data-view="comunidades">Ver comunidade →</button></div></article>
-</div>
+<section class="dashboard-search" aria-label="Pesquisa rápida"><span aria-hidden="true">⌕</span><input id="dashboard-search" type="search" placeholder="O que procuras hoje?"><button type="button" data-action="focus-search" aria-label="Pesquisar">⌕</button></section>
+<section class="dashboard-section">
+  <div class="section-heading"><div><h2>O teu plano</h2><p>Retoma o que estás a estudar.</p></div><button class="text-link" data-view="progresso">Ver tudo →</button></div>
+  <div class="dashboard-appointment" id="dashboard-upcoming"><div class="appointment-mark">+</div><div class="appointment-copy"><strong>Organiza a tua próxima sessão</strong><p>Adiciona tarefas e acompanha o teu progresso.</p></div><button class="text-link" data-view="progresso">Abrir plano →</button></div>
+</section>
+<section class="dashboard-section">
+  <div class="section-heading"><div><h2>O teu progresso</h2><p>Um resumo do teu percurso de estudo.</p></div><button class="text-link" data-view="progresso">Detalhes →</button></div>
+  <div class="tracker-grid">
+    <button class="tracker-item" data-view="progresso"><span class="tracker-label">Tarefas</span><strong id="home-task-total">0</strong><small>Registadas</small></button>
+    <button class="tracker-item" data-view="progresso"><span class="tracker-label">Em curso</span><strong id="home-task-active">0</strong><small>Por terminar</small></button>
+    <button class="tracker-item" data-view="progresso"><span class="tracker-label">Concluídas</span><strong id="home-task-done">0</strong><small>Finalizadas</small></button>
+  </div>
+</section>
+<section class="dashboard-section">
+  <div class="section-heading"><div><h2>Descobre o Estuda+</h2><p>Áreas para desenvolver o teu conhecimento.</p></div></div>
+  <div class="dashboard-categories">
+    <button class="category-item" data-view="aprender"><span class="category-symbol">Aa</span><strong>Professor IA</strong><small>Explora conceitos</small></button>
+    <button class="category-item" data-view="biblioteca"><span class="category-symbol">▤</span><strong>Biblioteca</strong><small>Consulta materiais</small></button>
+    <button class="category-item" data-view="comunidades"><span class="category-symbol">◎</span><strong>Comunidades</strong><small>Aprende em grupo</small></button>
+    <button class="category-item" data-view="explorar"><span class="category-symbol">⌕</span><strong>Explorar</strong><small>Encontra ideias</small></button>
+  </div>
+</section>
+<section class="dashboard-section feed-section">
+  <div class="section-heading"><div><h2>Da comunidade</h2><p>Ideias e perguntas partilhadas por estudantes.</p></div><button class="text-link" data-view="explorar">Ver tudo →</button></div>
+  <section class="composer"><div class="composer-top"><span class="avatar">EJ</span><input id="post-input" placeholder="O que estás a aprender hoje?"></div><div class="composer-bottom"><span>Partilha uma dúvida ou descoberta.</span><button class="button primary small" id="publish-post">Publicar</button></div></section>
+  <div class="feed" id="feed">
+    <article class="post"><div class="post-author"><span class="avatar">AP</span><div><strong>Ana Paula</strong><small>Estudante · há 18 min</small></div></div><p>Estou a rever as leis de Newton. Que métodos usam para relacionar a teoria com exercícios práticos?</p><div class="post-footer"><span>Física · 12.º ano</span><button data-action="like">♡ Gostar</button></div></article>
+    <article class="post"><div class="post-author"><span class="avatar">CE</span><div><strong>Ciência & Engenharia</strong><small>Comunidade · há 1 h</small></div></div><p>Esta semana vamos partilhar recursos de matemática, física e tecnologia para preparar os próximos desafios.</p><div class="post-footer"><span>Ciência · Comunidade</span><button data-view="comunidades">Ver comunidade →</button></div></article>
+  </div>
+</section>
 </main>
 <footer>Estuda+ <span>·</span> Protótipo inicial interactivo</footer>
 </div>
