@@ -191,3 +191,32 @@ document.addEventListener("input",event=>{
 });
 
 renderHomeDashboard();
+
+
+// Navegação lateral móvel no padrão workspace do EarthTrend AI.
+(()=>{
+ const toggle=document.getElementById("menu-toggle");
+ const backdrop=document.getElementById("sidebar-backdrop");
+ const sidebar=document.getElementById("primary-sidebar");
+ if(!toggle||!backdrop||!sidebar)return;
+ const close=()=>{
+  document.body.classList.remove("sidebar-open");
+  backdrop.hidden=true;
+  toggle.setAttribute("aria-expanded","false");
+  toggle.setAttribute("aria-label","Abrir navegação");
+ };
+ const open=()=>{
+  backdrop.hidden=false;
+  document.body.classList.add("sidebar-open");
+  toggle.setAttribute("aria-expanded","true");
+  toggle.setAttribute("aria-label","Fechar navegação");
+  sidebar.querySelector(".nav-link.active")?.focus({preventScroll:true});
+ };
+ toggle.addEventListener("click",()=>document.body.classList.contains("sidebar-open")?close():open());
+ backdrop.addEventListener("click",close);
+ sidebar.addEventListener("click",event=>{
+  if(event.target.closest("[data-view]"))close();
+ });
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.body.classList.contains("sidebar-open")){close();toggle.focus()}});
+ window.addEventListener("resize",()=>{if(window.innerWidth>820)close()});
+})();
