@@ -10,7 +10,7 @@ comunidades:["Aprender em conjunto","Encontra grupos de estudo e participa em co
 aprender:["Professor IA","Um espaço para organizar dúvidas e preparar o estudo.","<article class='post'><strong>O que queres compreender?</strong><p>Escreve um tema ou uma pergunta. Esta versão inicial ainda não está ligada a um serviço de inteligência artificial.</p><textarea id='ai-question' placeholder='Ex.: Explica a segunda lei de Newton...' rows='4'></textarea><button class='button primary' data-action='ask-ai'>Preparar pergunta</button><p id='ai-feedback' class='feedback'></p></article>"],
 biblioteca:["Biblioteca","Materiais de apoio para acompanhar os teus estudos.","<div class='simple-list'><article class='post'><strong>Matemática</strong><p>Apontamentos, exercícios e resumos.</p><span class='muted'>Colecção inicial</span></article><article class='post'><strong>Física</strong><p>Conceitos fundamentais e prática.</p><span class='muted'>Colecção inicial</span></article><article class='post'><strong>Química</strong><p>Guias de estudo e preparação.</p><span class='muted'>Colecção inicial</span></article></div>"],
 mensagens:["Mensagens","Em breve poderás organizar conversas com colegas e comunidades.","<article class='post'><strong>As mensagens estão a ser preparadas.</strong><p>Esta versão inicial ainda não inclui envio de mensagens entre utilizadores.</p></article>"],
-progresso:["O teu progresso","Organiza uma sessão de estudo e acompanha o teu ritmo.","<article class='post'><strong>Sessão de concentração</strong><p>Usa um período de foco e faz uma pausa quando terminares.</p><div id='timer' class='timer'>25:00</div><div class='timer-controls'><button class='button primary' data-action='start'>Iniciar</button><button class='button subtle' data-action='pause'>Pausar</button><button class='button subtle' data-action='reset'>Reiniciar</button></div><p id='timer-status' class='feedback'>Pronto para começar.</p><p>Sessões concluídas neste dispositivo: <strong id='session-count'>0</strong></p><button class='button subtle' data-action='complete'>Registar sessão concluída</button></article>"],
+progresso:["O teu progresso","Planeia sessões, acompanha tarefas e mantém o teu percurso organizado.","<section class='study-workspace' aria-label='Plano de estudo'><div class='study-summary'><div><span class='muted'>Tarefas registadas</span><strong id='study-total'>0</strong></div><div><span class='muted'>Em curso</span><strong id='study-active'>0</strong></div><div><span class='muted'>Concluídas</span><strong id='study-done'>0</strong></div></div><form id='study-task-form' class='study-form'><h2>Adicionar tarefa</h2><label>O que precisas de estudar?<input id='study-title' name='title' maxlength='120' required placeholder='Ex.: Rever funções matemáticas'></label><div class='study-fields'><label>Disciplina<input id='study-subject' name='subject' maxlength='60' placeholder='Ex.: Matemática'></label><label>Data prevista<input id='study-due' name='due' type='date'></label><label>Prioridade<select id='study-priority' name='priority'><option value='normal'>Normal</option><option value='high'>Alta</option></select></label></div><button class='button primary' type='submit'>Guardar tarefa</button><p class='feedback'>Os registos ficam guardados apenas neste dispositivo.</p></form><div class='study-list-head'><div><h2>O teu plano</h2><p class='muted'>Atualiza o estado à medida que avanças.</p></div><div class='study-tools'><label class='study-filter'>Mostrar<select id='study-filter'><option value='all'>Todas</option><option value='todo'>Por começar</option><option value='doing'>Em curso</option><option value='done'>Concluídas</option></select></label><button class='button subtle small' type='button' data-action='study-export'>Exportar</button></div></div><div id='study-task-list' class='study-task-list' aria-live='polite'><p class='empty-study'>Ainda não adicionaste tarefas ao teu plano.</p></div></section>"],
 perfil:["O teu perfil","A tua identidade académica no Estuda+.","<article class='post profile-card'><span class='avatar large'>EJ</span><div><strong>Estudante Estuda+</strong><p>Perfil de demonstração · Angola</p></div><p>Este perfil é local e demonstrativo. A criação de contas será implementada numa fase posterior.</p></article>"],
 definicoes:["Definições","Preferências básicas desta demonstração.","<article class='post'><strong>Versão inicial</strong><p>Os dados de demonstração ficam guardados apenas neste dispositivo. Ainda não existe uma conta ou sincronização online.</p><button class='button subtle' data-action='clear'>Limpar publicações locais</button></article>"]
 };
@@ -74,3 +74,84 @@ if(searchInput){
   applySearch();
 }
 restoreSavedPosts();
+
+
+// Plano de estudo: quadro local inspirado no CRUD de investigações do EarthTrend AI.
+const STUDY_KEY="estuda-plus-study-plan-v1";
+function readStudyTasks(){
+  try{
+    const value=JSON.parse(localStorage.getItem(STUDY_KEY)||"[]");
+    return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[];
+  }catch{return []}
+}
+function writeStudyTasks(items){
+  try{localStorage.setItem(STUDY_KEY,JSON.stringify(items));return true}
+  catch{notify("Não foi possível guardar. Verifica o espaço disponível no dispositivo.");return false}
+}
+function renderStudyPlan(){
+  const list=document.getElementById("study-task-list");
+  if(!list)return;
+  const items=readStudyTasks();
+  const filter=document.getElementById("study-filter")?.value||"all";
+  const total=document.getElementById("study-total");
+  const active=document.getElementById("study-active");
+  const done=document.getElementById("study-done");
+  if(total)total.textContent=String(items.length);
+  if(active)active.textContent=String(items.filter(x=>x.status==="doing").length);
+  if(done)done.textContent=String(items.filter(x=>x.status==="done").length);
+  list.replaceChildren();
+  const visible=items.filter(x=>filter==="all"||x.status===filter);
+  if(!visible.length){
+    const empty=document.createElement("p");
+    empty.className="empty-study";
+    empty.textContent=items.length?"Não existem tarefas neste filtro.":"Ainda não adicionaste tarefas ao teu plano.";
+    list.append(empty);return;
+  }
+  visible.forEach(item=>{
+    const row=document.createElement("article");row.className="study-task";
+    const info=document.createElement("div");info.className="study-task-info";
+    const title=document.createElement("strong");title.textContent=item.title;
+    const meta=document.createElement("p");meta.className="muted";
+    meta.textContent=[item.subject||"Sem disciplina",item.due?new Date(item.due+"T12:00:00").toLocaleDateString("pt-PT"):"Sem data",item.priority==="high"?"Prioridade alta":"Prioridade normal"].join(" · ");
+    info.append(title,meta);
+    const controls=document.createElement("div");controls.className="study-task-controls";
+    const state=document.createElement("select");state.setAttribute("aria-label","Estado de "+item.title);state.dataset.studyStatus=item.id;
+    [["todo","Por começar"],["doing","Em curso"],["done","Concluída"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;state.append(option)});
+    state.value=["todo","doing","done"].includes(item.status)?item.status:"todo";
+    const remove=document.createElement("button");remove.type="button";remove.className="text-link";remove.dataset.studyDelete=item.id;remove.textContent="Eliminar";
+    controls.append(state,remove);row.append(info,controls);list.append(row);
+  });
+}
+document.addEventListener("submit",event=>{
+  if(event.target?.id!=="study-task-form")return;
+  event.preventDefault();
+  const title=document.getElementById("study-title")?.value.trim();
+  if(!title){notify("Escreve o nome da tarefa.");return}
+  const items=readStudyTasks();
+  const task={id:window.crypto?.randomUUID?crypto.randomUUID():"task-"+Date.now()+"-"+Math.random().toString(36).slice(2),title,subject:document.getElementById("study-subject")?.value.trim()||"",due:document.getElementById("study-due")?.value||"",priority:document.getElementById("study-priority")?.value==="high"?"high":"normal",status:"todo",created:new Date().toISOString(),updated:new Date().toISOString()};
+  if(writeStudyTasks([task,...items])){event.target.reset();renderStudyPlan();notify("Tarefa adicionada ao teu plano.")}
+});
+document.addEventListener("change",event=>{
+  if(event.target?.id==="study-filter"){renderStudyPlan();return}
+  const id=event.target?.dataset?.studyStatus;
+  if(!id)return;
+  const items=readStudyTasks().map(item=>item.id===id?{...item,status:event.target.value,updated:new Date().toISOString()}:item);
+  if(writeStudyTasks(items)){renderStudyPlan();notify("Estado da tarefa atualizado.")}
+});
+document.addEventListener("click",event=>{
+  const nav=event.target.closest("[data-view='progresso']");
+  if(nav){renderStudyPlan();return}
+  const remove=event.target.closest("[data-study-delete]");
+  if(remove){
+    const id=remove.dataset.studyDelete;
+    if(writeStudyTasks(readStudyTasks().filter(item=>item.id!==id))){renderStudyPlan();notify("Tarefa eliminada.");}
+    return;
+  }
+  if(event.target.closest("[data-action='study-export']")){
+    const items=readStudyTasks();
+    if(!items.length){notify("Não existem tarefas para exportar.");return}
+    const blob=new Blob([JSON.stringify({application:"Estuda+",type:"study-plan",exportedAt:new Date().toISOString(),tasks:items},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="estuda-mais-plano-de-estudo.json";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+    notify("Plano de estudo exportado.");return;
+  }
+});
