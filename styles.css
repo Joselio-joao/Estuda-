@@ -233,3 +233,38 @@ footer span{padding:0 5px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Plano de estudo — estrutura leve, separadores e controlos claros. */
+.study-workspace{display:grid;gap:24px}
+.study-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:4px 0 18px;border-bottom:1px solid var(--line,#e7eaf0)}
+.study-summary>div{display:grid;gap:5px}
+.study-summary strong{font-size:25px;font-weight:650;color:var(--ink,#26364b)}
+.study-form{display:grid;gap:13px;padding:0 0 22px;border-bottom:1px solid var(--line,#e7eaf0)}
+.study-form h2,.study-list-head h2{margin:0;font-size:18px}
+.study-form label,.study-filter{display:grid;gap:6px;color:var(--ink,#26364b);font-size:13px;font-weight:600}
+.study-form input,.study-form select,.study-filter select,.study-task-controls select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #dfe4eb;border-radius:8px;background:#fff;color:#26364b;font:inherit}
+.study-fields{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:12px}
+.study-list-head{display:flex;align-items:end;justify-content:space-between;gap:16px}
+.study-list-head p{margin:5px 0 0}
+.study-tools{display:flex;align-items:end;gap:10px}
+.study-filter{min-width:140px}
+.study-task-list{display:grid}
+.study-task{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line,#e7eaf0)}
+.study-task-info{min-width:0}
+.study-task-info strong{display:block;overflow-wrap:anywhere}
+.study-task-info p{margin:5px 0 0;font-size:12px}
+.study-task-controls{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.study-task-controls select{min-width:130px}
+.empty-study{padding:18px 0;color:#747f8f;font-size:14px}
+.study-form .feedback{margin:0}
+@media(max-width:620px){
+ .study-summary{gap:10px}
+ .study-summary strong{font-size:22px}
+ .study-fields{grid-template-columns:1fr}
+ .study-list-head{align-items:stretch;flex-direction:column}
+ .study-tools{justify-content:space-between}
+ .study-task{align-items:flex-start;flex-direction:column}
+ .study-task-controls{width:100%;justify-content:space-between}
+ .study-task-controls select{flex:1}
+}
