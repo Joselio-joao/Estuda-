@@ -189,4 +189,5 @@ document.addEventListener("input",event=>{
     if(global){global.value=event.target.value;global.dispatchEvent(new Event("input",{bubbles:true}));}
   }
 });
-\nrenderHomeDashboard();\n
+
+renderHomeDashboard();
