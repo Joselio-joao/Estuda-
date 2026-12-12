@@ -178,18 +178,6 @@ function renderHomeDashboard(){
     upcoming.append(mark,copy,link);
   }
 }
-document.addEventListener("click",event=>{
-  if(event.target.closest("[data-action='focus-search']"))document.getElementById("dashboard-search")?.focus();
-  const dashSearch=document.getElementById("dashboard-search");
-  if(dashSearch&&event.target.closest("[data-action='focus-search']")){const global=document.getElementById("search-all");if(global){global.value=dashSearch.value;global.dispatchEvent(new Event("input",{bubbles:true}));}}
-});
-document.addEventListener("input",event=>{
-  if(event.target?.id==="dashboard-search"){
-    const global=document.getElementById("search-all");
-    if(global){global.value=event.target.value;global.dispatchEvent(new Event("input",{bubbles:true}));}
-  }
-});
-
 renderHomeDashboard();
 
 
