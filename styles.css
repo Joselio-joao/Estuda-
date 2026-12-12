@@ -501,15 +501,16 @@ footer{color:#8190A7}
  width:118px;
  height:48px;
  flex:0 1 118px;
- overflow:hidden;
- background:var(--brand-navy);
- border-radius:5px;
+ overflow:visible;
+ background:transparent;
+ border-radius:0;
 }
 .mobile-brand img{
  display:block;
  width:100%;
  height:100%;
  object-fit:contain;
+ background:transparent;
 }
 @media(max-width:820px){
  .sidebar .brand{min-height:108px;padding:0 0 12px}
