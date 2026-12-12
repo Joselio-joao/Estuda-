@@ -341,7 +341,7 @@ body{background:#fff}
  .mobile-brand{order:1}
  .topbar{gap:10px}
  .sidebar-backdrop:not([hidden]){display:block;position:fixed;inset:0;z-index:49;background:rgba(24,34,49,.34);backdrop-filter:blur(2px)}
- .sidebar{display:flex;position:fixed;inset:0 auto 0 0;z-index:50;width:min(82vw,300px);height:100dvh;padding:25px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .18s cubic-bezier(.2,.7,.2,1),visibility .18s ease;box-shadow:12px 0 32px rgba(25,39,59,.12)}
+ .sidebar{display:flex;position:fixed;inset:0 auto 0 0;z-index:50;width:min(82vw,300px);height:100dvh;padding:25px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .16s ease-out,visibility .16s ease;box-shadow:12px 0 32px rgba(25,39,59,.12)}
  body.sidebar-open{overflow:hidden}
  body.sidebar-open .sidebar{transform:translateX(0);visibility:visible}
  .sidebar .brand{margin-bottom:26px}
@@ -492,7 +492,7 @@ footer{color:#8190A7}
  width:100%;
  max-width:208px;
  height:auto;
- aspect-ratio:600/242;
+ aspect-ratio:390/155;
  object-fit:contain;
 }
 .brand-wordmark,.brand-mark{display:none!important}
@@ -527,9 +527,9 @@ footer{color:#8190A7}
 /* Movimento previsível: transições curtas, sem deslocamentos inesperados. */
 html{scroll-behavior:auto}
 button,a,input,select,textarea{
- transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,opacity .16s ease;
+ transition:background-color .14s ease,border-color .14s ease,color .14s ease,box-shadow .14s ease,opacity .14s ease;
 }
-button:active{transform:scale(.985)}
+button:active{transform:none}
 .nav-link,.mobile-nav button,.category-item,.tracker-item{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
 @media(hover:hover) and (pointer:fine){
  .nav-link:hover,.mobile-nav button:hover{filter:brightness(.985)}
@@ -541,4 +541,5 @@ button:active{transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  button:active{transform:none}
+  .sidebar{transition:none!important}
 }
