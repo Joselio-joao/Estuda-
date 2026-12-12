@@ -10,7 +10,7 @@ Esta base é um protótipo frontend. O perfil e as publicações de demonstraç�
 
 ## GitHub Pages
 
-Os recursos do site usam caminhos relativos (`./styles.css`, `./app.js`, `./favicon.svg`) para funcionar no endereço de projecto do GitHub Pages, incluindo repositórios publicados em subpastas.
+Os recursos do site usam caminhos relativos (`./styles.css`, `./app.js` e `./assets/estuda-mais-logo-faithful.png`) para funcionar no endereço de projecto do GitHub Pages, incluindo repositórios publicados em subpastas.
 
 ## Estrutura
 - `index.html`: interface inicial
