@@ -550,3 +550,7 @@ button:active{transform:none}
  .sidebar{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
  .sidebar-backdrop{touch-action:pan-y}
 }
+
+
+/* O logótipo permanece na navegação lateral; não duplicar na barra superior móvel. */
+@media(max-width:820px){.topbar .mobile-brand{display:none!important}}
