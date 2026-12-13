@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "description": "Catálogo editorial do Estuda+. Apenas recursos revistos devem ser publicados aqui.",
+  "resources": [
+    {
+      "id": "matematica",
+      "title": "Matemática",
+      "subject": "Matemática",
+      "description": "Espaço para apontamentos, exercícios resolvidos e materiais de apoio da disciplina.",
+      "status": "Coleção em preparação"
+    },
+    {
+      "id": "fisica",
+      "title": "Física",
+      "subject": "Física",
+      "description": "Espaço para conceitos, experiências, exercícios e materiais de apoio da disciplina.",
+      "status": "Coleção em preparação"
+    },
+    {
+      "id": "quimica",
+      "title": "Química",
+      "subject": "Química",
+      "description": "Espaço para resumos, conteúdos de química e exercícios de aplicação.",
+      "status": "Coleção em preparação"
+    }
+  ]
+}\n
