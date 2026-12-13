@@ -21,6 +21,9 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Validate library catalog structure
+        run: |
+          node -e 'const c=require("./data/biblioteca.json"); if(c.schemaVersion!==1 || !Array.isArray(c.resources)) process.exit(1); const ids=c.resources.map(x=>x.id); if(ids.some(x=>typeof x!=="string" || !x) || new Set(ids).size!==ids.length) process.exit(1); for (const x of c.resources) { if(!x.title || !x.subject || !x.description) process.exit(1); if(x.url && !["http:","https:"].includes(new URL(x.url).protocol)) process.exit(1); }'
       - name: Verify static entry points and brand asset
         run: |
           test -s index.html
