@@ -562,3 +562,18 @@ button:active{transform:none}
 .search input[type="search"]::-webkit-search-cancel-button,
 .search input[type="search"]::-webkit-search-results-button,
 .search input[type="search"]::-webkit-search-results-decoration{display:none;-webkit-appearance:none}
+\n
+/* Biblioteca: catálogo independente, validado e renderizado sem HTML vindo dos dados. */
+.library-workspace{display:grid;gap:16px}
+.library-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.library-toolbar label{font-weight:650;color:var(--ink,#14264b)}
+.library-toolbar select{min-height:42px;max-width:100%;padding:8px 12px;border:1px solid #dce5f1;border-radius:12px;background:#fff;color:inherit;font:inherit}
+.library-status{color:#71809a;font-size:14px;min-height:22px}
+.library-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.library-card{min-width:0;padding:18px 0;border-bottom:1px solid #e4eaf2;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.library-card h2{margin:0;font-size:18px;color:#10234c}
+.library-card p{margin:0;line-height:1.55}
+.library-subject{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2867bd}
+.library-availability{font-size:12px;color:#71809a}
+.library-link{margin-top:4px;color:#075dcc;font-weight:650;text-decoration:none}
+.library-link:hover{text-decoration:underline}
