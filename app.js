@@ -20,7 +20,7 @@ function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value)
 function readValue(key,fallback=""){try{const value=localStorage.getItem(key);return value===null?fallback:value}catch{return fallback}}
 function writeValue(key,value){try{localStorage.setItem(key,String(value));return true}catch{notify("Não foi possível guardar neste dispositivo.");return false}}
 function removeValue(key){try{localStorage.removeItem(key);return true}catch{notify("Não foi possível alterar o armazenamento local.");return false}}
-function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt").trim()}
+function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").trim()}
 function render(view){if(!labels[view])view="inicio";pageTitle.textContent=labels[view];document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="inicio"){content.innerHTML=document.getElementById("home-template")?.innerHTML||homeMarkup();}else{const p=views[view];content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[view].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2]}content.focus({preventScroll:true});}
 function homeMarkup(){return document.querySelector("#home-original")?.innerHTML||""}
 const originalHome=content.innerHTML;
@@ -91,8 +91,7 @@ function readStudyTasks(){
   }catch{return []}
 }
 function writeStudyTasks(items){
-  try{localStorage.setItem(STUDY_KEY,JSON.stringify(items));return true}
-  catch{notify("Não foi possível guardar. Verifica o espaço disponível no dispositivo.");return false}
+  return writeJSON(STUDY_KEY,items);
 }
 function renderStudyPlan(){
   const list=document.getElementById("study-task-list");
@@ -202,7 +201,7 @@ renderHomeDashboard();
   toggle.setAttribute("aria-expanded","false");
   toggle.setAttribute("aria-label","Abrir navegação");
   setHidden(window.innerWidth<=820);
-  if(restore&&wasOpen)toggle.focus({preventScroll:true});
+  if(restore&&wasOpen)(previousFocus instanceof HTMLElement?previousFocus:toggle).focus({preventScroll:true});
   previousFocus=null;
  };
  const open=()=>{
