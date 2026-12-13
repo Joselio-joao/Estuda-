@@ -14,7 +14,7 @@
 <noscript><p class="noscript-note">O Estuda+ apresenta o conteúdo principal sem JavaScript, mas algumas interações precisam dele para funcionar.</p></noscript>
 <div class="app">
 <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div><aside class="sidebar" id="primary-sidebar" aria-label="Navegação principal">
-<a class="brand" href="#inicio" data-view="inicio" aria-label="Estude Mais — Início"><img src="./assets/estuda-mais-logo-faithful.png" alt="Estude Mais" class="brand-logo"></a>
+<button class="brand" type="button" data-view="inicio" aria-label="Estude Mais — Início"><img src="./assets/estuda-mais-logo-faithful.png" alt="Estude Mais" class="brand-logo"></button>
 <p class="nav-caption">ESPAÇO ACADÉMICO</p>
 <nav class="side-nav" aria-label="Navegação principal">
 <button class="nav-link active" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Início</button>
@@ -30,11 +30,11 @@
 <div class="sidebar-note"><strong>Aprender fazendo.</strong><p>Na vida e nos estudos, aprende-se praticando.</p></div><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg><span>Modo escuro</span></button>
 </aside>
 <div class="main-column">
-<header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir navegação" aria-controls="primary-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Estuda+ <span>/</span> <strong id="current-page">Início</strong></div><label class="search"><span>⌕</span><input id="search-all" type="search" placeholder="Pesquisar no Estuda+"></label><button class="avatar-button" data-view="perfil" aria-label="Abrir perfil">EJ</button></header>
+<header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir navegação" aria-controls="primary-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Estuda+ <span>/</span> <strong id="current-page">Início</strong></div><label class="search"><span>⌕</span><input id="search-all" type="search" placeholder="Pesquisar no Estuda+"></label></header>
 <main id="content" tabindex="-1">
 <section class="dashboard-intro">
   <div><p class="eyebrow">O TEU ESPAÇO ACADÉMICO</p><h1>Bom estudo.<br><span>Vamos avançar?</span></h1><p class="lead">Organiza o teu percurso, encontra materiais e aprende com outras pessoas.</p></div>
-  <button class="dashboard-profile" data-view="perfil" aria-label="Abrir perfil">EJ</button>
+
 </section>
 <section class="dashboard-section">
   <div class="section-heading"><div><h2>O teu plano</h2><p>Retoma o que estás a estudar.</p></div><button class="text-link" data-view="progresso">Ver tudo →</button></div>
@@ -46,15 +46,6 @@
     <button class="tracker-item" data-view="progresso"><span class="tracker-label">Tarefas</span><strong id="home-task-total">0</strong><small>Registadas</small></button>
     <button class="tracker-item" data-view="progresso"><span class="tracker-label">Em curso</span><strong id="home-task-active">0</strong><small>Por terminar</small></button>
     <button class="tracker-item" data-view="progresso"><span class="tracker-label">Concluídas</span><strong id="home-task-done">0</strong><small>Finalizadas</small></button>
-  </div>
-</section>
-<section class="dashboard-section">
-  <div class="section-heading"><div><h2>Descobre o Estuda+</h2><p>Áreas para desenvolver o teu conhecimento.</p></div></div>
-  <div class="dashboard-categories">
-    <button class="category-item" data-view="aprender"><span class="category-symbol">Aa</span><strong>Professor IA</strong><small>Explora conceitos</small></button>
-    <button class="category-item" data-view="biblioteca"><span class="category-symbol">▤</span><strong>Biblioteca</strong><small>Consulta materiais</small></button>
-    <button class="category-item" data-view="comunidades"><span class="category-symbol">◎</span><strong>Comunidades</strong><small>Aprende em grupo</small></button>
-    <button class="category-item" data-view="explorar"><span class="category-symbol">⌕</span><strong>Explorar</strong><small>Encontra ideias</small></button>
   </div>
 </section>
 <section class="dashboard-section feed-section">
