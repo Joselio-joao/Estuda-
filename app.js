@@ -61,10 +61,9 @@ function renderLibraryCatalog(data){
    const availability=libraryElement("span","library-availability",item.status||"Informação editorial");
    card.append(heading,subject,description,availability);
    if(item.url){
-    const link=libraryElement("a","library-link","Abrir recurso");
-    link.href=item.url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+    const link=libraryElement("button","library-link","Abrir recurso");
+    link.type="button";
+    link.addEventListener("click",()=>window.open(item.url,"_blank","noopener,noreferrer"));
     card.append(link);
    }
    list.append(card);
