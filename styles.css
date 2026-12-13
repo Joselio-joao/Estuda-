@@ -647,3 +647,37 @@ html[data-theme="dark"] #toast{background:#351D21;border-color:#6C3038;color:#FF
 html[data-theme="dark"] .sidebar-backdrop:not([hidden]){background:rgba(0,0,0,.62)}
 html[data-theme="dark"] footer{color:#A69DA1}
 html[data-theme="dark"] ::selection{background:#743039;color:#FFF}
+
+
+/* Separadores: manter seis unidades de respiro (24px) entre conteúdo e linha seguinte. */
+:root{--separator-space:24px}
+.welcome,
+.composer,
+.post,
+.page-heading,
+.study-summary,
+.study-form,
+.study-task,
+.library-card{
+ padding-bottom:var(--separator-space);
+ margin-bottom:var(--separator-space);
+}
+.feature-grid{
+ padding-top:var(--separator-space);
+ padding-bottom:var(--separator-space);
+}
+.feature{
+ padding-top:var(--separator-space);
+ padding-bottom:var(--separator-space);
+}
+.composer-bottom{margin-bottom:0}
+.study-summary{row-gap:var(--separator-space)}
+.study-form{row-gap:14px}
+.study-task{padding-top:var(--separator-space);padding-bottom:var(--separator-space)}
+.library-card{padding-top:var(--separator-space);padding-bottom:var(--separator-space)}
+/* Preservar o ritmo também em ecrãs pequenos, sem apertar os separadores. */
+@media(max-width:820px){
+ .welcome,.composer,.post,.page-heading,.study-summary,.study-form,.study-task,.library-card,
+ .feature-grid,.feature{padding-bottom:var(--separator-space);margin-bottom:var(--separator-space)}
+ .feature{padding-top:var(--separator-space)}
+}
