@@ -15,6 +15,12 @@ perfil:["O teu perfil","A tua identidade académica no Estuda+.","<article class
 definicoes:["Definições","Preferências básicas desta demonstração.","<article class='post'><strong>Versão inicial</strong><p>Os dados de demonstração ficam guardados apenas neste dispositivo. Ainda não existe uma conta ou sincronização online.</p><button class='button subtle' data-action='clear'>Limpar publicações locais</button></article>"]
 };
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>toast.classList.remove("show"),2300)}
+function readJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
+function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{notify("Não foi possível guardar neste dispositivo.");return false}}
+function readValue(key,fallback=""){try{const value=localStorage.getItem(key);return value===null?fallback:value}catch{return fallback}}
+function writeValue(key,value){try{localStorage.setItem(key,String(value));return true}catch{notify("Não foi possível guardar neste dispositivo.");return false}}
+function removeValue(key){try{localStorage.removeItem(key);return true}catch{notify("Não foi possível alterar o armazenamento local.");return false}}
+function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt").trim()}
 function render(view){if(!labels[view])view="inicio";pageTitle.textContent=labels[view];document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="inicio"){content.innerHTML=document.getElementById("home-template")?.innerHTML||homeMarkup();}else{const p=views[view];content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[view].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2]}content.focus({preventScroll:true});}
 function homeMarkup(){return document.querySelector("#home-original")?.innerHTML||""}
 const originalHome=content.innerHTML;
@@ -26,7 +32,7 @@ function restoreSavedPosts(){
   const feed=document.getElementById("feed");
   if(!feed)return;
   try{
-    const saved=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");
+    const saved=readJSON("estuda-plus-posts",[]);
     saved.slice(0,30).forEach(value=>{
       const post=document.createElement("article");
       post.className="post";
@@ -41,20 +47,20 @@ function restoreSavedPosts(){
   }catch(error){notify("Não foi possível recuperar as publicações guardadas.");}
 }
 document.addEventListener("click",e=>{const nav=e.target.closest("[data-view]");if(nav){e.preventDefault();const v=nav.dataset.view; if(v==="inicio"){restoreHome();renderHomeDashboard();}else{const p=views[v];if(!p)return;content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[v].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2];pageTitle.textContent=labels[v]}document.querySelectorAll("[data-view]").forEach(b=>{const active=b.dataset.view===v;b.classList.toggle("active",active);if(b.closest(".mobile-nav")){if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}});applySearch();window.scrollTo({top:0,left:0,behavior:"auto"});content.focus({preventScroll:true});return}
-const action=e.target.closest("[data-action]")?.dataset.action;if(action==="publish-draft"){const field=document.getElementById("new-post-content");const value=field?.value.trim();if(!value){notify("Escreve algo antes de publicar.");return}try{const saved=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");saved.unshift(value);localStorage.setItem("estuda-plus-posts",JSON.stringify(saved.slice(0,30)))}catch{}restoreHome();pageTitle.textContent=labels.inicio;document.querySelectorAll("[data-view]").forEach(b=>{const active=b.dataset.view==="inicio";b.classList.toggle("active",active);if(b.closest(".mobile-nav")){if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}});notify("Publicação guardada na comunidade.");return}if(action==="like"){const button=e.target.closest("button");const liked=button.getAttribute("aria-pressed")==="true";button.setAttribute("aria-pressed",String(!liked));button.textContent=liked?"♡ Gostar":"♥ Gostaste";notify(liked?"Gostaste removido.":"Publicação adicionada aos teus gostos.");}if(action==="join"){e.target.textContent="A participar";e.target.disabled=true;notify("Comunidade adicionada à tua lista.");}if(action==="ask-ai"){const q=document.getElementById("ai-question")?.value.trim();document.getElementById("ai-feedback").textContent=q?"Pergunta preparada. A ligação ao Professor IA será adicionada numa próxima fase.":"Escreve primeiro a tua pergunta.";}});
-const composer=document.getElementById("post-input");document.getElementById("publish-post").addEventListener("click",()=>{const value=composer.value.trim();if(!value){notify("Escreve algo antes de publicar.");return}const post=document.createElement("article");post.className="post";post.innerHTML="<div class='post-author'><span class='avatar'>EJ</span><div><strong>Estudante Estuda+</strong><small>Agora · Neste dispositivo</small></div></div>";const p=document.createElement("p");p.textContent=value;post.appendChild(p);document.getElementById("feed").prepend(post);composer.value="";try{const old=JSON.parse(localStorage.getItem("estuda-plus-posts")||"[]");old.unshift(value);localStorage.setItem("estuda-plus-posts",JSON.stringify(old.slice(0,30)))}catch{}notify("Publicação adicionada.");});
+const action=e.target.closest("[data-action]")?.dataset.action;if(action==="publish-draft"){const field=document.getElementById("new-post-content");const value=field?.value.trim();if(!value){notify("Escreve algo antes de publicar.");return}const saved=readJSON("estuda-plus-posts",[]);if(Array.isArray(saved)){saved.unshift(value);writeJSON("estuda-plus-posts",saved.slice(0,30))}restoreHome();pageTitle.textContent=labels.inicio;document.querySelectorAll("[data-view]").forEach(b=>{const active=b.dataset.view==="inicio";b.classList.toggle("active",active);if(b.closest(".mobile-nav")){if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}});notify("Publicação guardada na comunidade.");return}if(action==="like"){const button=e.target.closest("button");const liked=button.getAttribute("aria-pressed")==="true";button.setAttribute("aria-pressed",String(!liked));button.textContent=liked?"♡ Gostar":"♥ Gostaste";notify(liked?"Gostaste removido.":"Publicação adicionada aos teus gostos.");}if(action==="join"){e.target.textContent="A participar";e.target.disabled=true;notify("Comunidade adicionada à tua lista.");}if(action==="ask-ai"){const q=document.getElementById("ai-question")?.value.trim();document.getElementById("ai-feedback").textContent=q?"Pergunta preparada. A ligação ao Professor IA será adicionada numa próxima fase.":"Escreve primeiro a tua pergunta.";}});
+const composer=document.getElementById("post-input");document.getElementById("publish-post").addEventListener("click",()=>{const value=composer.value.trim();if(!value){notify("Escreve algo antes de publicar.");return}const post=document.createElement("article");post.className="post";post.innerHTML="<div class='post-author'><span class='avatar'>EJ</span><div><strong>Estudante Estuda+</strong><small>Agora · Neste dispositivo</small></div></div>";const p=document.createElement("p");p.textContent=value;post.appendChild(p);document.getElementById("feed").prepend(post);composer.value="";const old=readJSON("estuda-plus-posts",[]);if(Array.isArray(old)){old.unshift(value);writeJSON("estuda-plus-posts",old.slice(0,30))}notify("Publicação adicionada.");});
 // A antiga ligação ao botão focus-composer foi removida: Criar agora é um destino real da barra móvel.
 let seconds=1500,interval=null,endAt=0;function paint(){const el=document.getElementById("timer");if(el)el.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-action]")?.dataset.action;if(a==="start"&&!interval){endAt=Date.now()+seconds*1000;interval=setInterval(()=>{seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));paint();if(!seconds){clearInterval(interval);interval=null;const st=document.getElementById("timer-status");if(st)st.textContent="Tempo concluído. Faz uma pausa.";notify("Sessão de foco concluída.")}},250);document.getElementById("timer-status").textContent="Sessão em andamento."}if(a==="pause"&&interval){seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));clearInterval(interval);interval=null;paint();document.getElementById("timer-status").textContent="Sessão pausada."}if(a==="reset"){clearInterval(interval);interval=null;seconds=1500;paint();const st=document.getElementById("timer-status");if(st)st.textContent="Temporizador reiniciado."}if(a==="complete"){let n=Number(localStorage.getItem("estuda-plus-sessions")||0)+1;localStorage.setItem("estuda-plus-sessions",String(n));const count=document.getElementById("session-count");if(count)count.textContent=n;notify("Sessão registada.")}if(a==="clear"){localStorage.removeItem("estuda-plus-posts");notify("Publicações locais removidas.");}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-action]")?.dataset.action;if(a==="start"&&!interval){endAt=Date.now()+seconds*1000;interval=setInterval(()=>{seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));paint();if(!seconds){clearInterval(interval);interval=null;const st=document.getElementById("timer-status");if(st)st.textContent="Tempo concluído. Faz uma pausa.";notify("Sessão de foco concluída.")}},250);document.getElementById("timer-status").textContent="Sessão em andamento."}if(a==="pause"&&interval){seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));clearInterval(interval);interval=null;paint();document.getElementById("timer-status").textContent="Sessão pausada."}if(a==="reset"){clearInterval(interval);interval=null;seconds=1500;paint();const st=document.getElementById("timer-status");if(st)st.textContent="Temporizador reiniciado."}if(a==="complete"){let n=Math.max(0,Number(readValue("estuda-plus-sessions","0"))||0)+1;writeValue("estuda-plus-sessions",n);const count=document.getElementById("session-count");if(count)count.textContent=n;notify("Sessão registada.")}if(a==="clear"){if(removeValue("estuda-plus-posts"))notify("Publicações locais removidas.");}});
 const searchInput=document.getElementById("search-all");
 let searchStatus=null;
 function applySearch(){
   if(!searchInput||!searchStatus)return;
-  const query=searchInput.value.trim().toLocaleLowerCase("pt");
+  const query=normalizeSearch(searchInput.value);
   const items=[...content.querySelectorAll(".post, .feature")];
   let visible=0;
   items.forEach(item=>{
-    const match=!query||item.textContent.toLocaleLowerCase("pt").includes(query);
+    const match=!query||normalizeSearch(item.textContent).includes(query);
     item.hidden=!match;
     if(match) visible++;
   });
@@ -80,7 +86,7 @@ restoreSavedPosts();
 const STUDY_KEY="estuda-plus-study-plan-v1";
 function readStudyTasks(){
   try{
-    const value=JSON.parse(localStorage.getItem(STUDY_KEY)||"[]");
+    const value=readJSON(STUDY_KEY,[]);
     return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"):[];
   }catch{return []}
 }
@@ -181,39 +187,49 @@ function renderHomeDashboard(){
 renderHomeDashboard();
 
 
-// Navegação lateral móvel no padrão workspace do EarthTrend AI.
+// Navegação lateral móvel: foco contido, fecho previsível e scroll de fundo bloqueado.
 (()=>{
  const toggle=document.getElementById("menu-toggle");
  const backdrop=document.getElementById("sidebar-backdrop");
  const sidebar=document.getElementById("primary-sidebar");
  if(!toggle||!backdrop||!sidebar)return;
- const close=()=>{
+ let previousFocus=null;
+ const setHidden=hidden=>sidebar.setAttribute("aria-hidden",String(hidden));
+ const close=(restore=true)=>{
+  const wasOpen=document.body.classList.contains("sidebar-open");
   document.body.classList.remove("sidebar-open");
   backdrop.hidden=true;
   toggle.setAttribute("aria-expanded","false");
   toggle.setAttribute("aria-label","Abrir navegação");
+  setHidden(window.innerWidth<=820);
+  if(restore&&wasOpen)toggle.focus({preventScroll:true});
+  previousFocus=null;
  };
  const open=()=>{
+  previousFocus=document.activeElement;
   backdrop.hidden=false;
   document.body.classList.add("sidebar-open");
   toggle.setAttribute("aria-expanded","true");
   toggle.setAttribute("aria-label","Fechar navegação");
-  sidebar.querySelector(".nav-link.active")?.focus({preventScroll:true});
+  setHidden(false);
+  (sidebar.querySelector(".nav-link.active")||sidebar.querySelector(".nav-link"))?.focus({preventScroll:true});
  };
  toggle.addEventListener("click",()=>document.body.classList.contains("sidebar-open")?close():open());
- backdrop.addEventListener("click",close);
+ backdrop.addEventListener("click",()=>close());
  sidebar.addEventListener("click",event=>{
-  if(event.target.closest("[data-view]"))close();
+  if(event.target.closest("[data-view]"))close(false);
  });
  document.addEventListener("keydown",event=>{
   if(!document.body.classList.contains("sidebar-open"))return;
-  if(event.key==="Escape"){close();toggle.focus();return}
+  if(event.key==="Escape"){event.preventDefault();close();return}
   if(event.key!=="Tab")return;
   const focusable=[...sidebar.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
   if(!focusable.length){event.preventDefault();toggle.focus();return}
   const first=focusable[0],last=focusable[focusable.length-1];
+  if(!sidebar.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first).focus();return}
   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
  });
- window.addEventListener("resize",()=>{if(window.innerWidth>820)close()});
+ window.addEventListener("resize",()=>{if(window.innerWidth>820){close(false);setHidden(false)}else if(!document.body.classList.contains("sidebar-open"))setHidden(true)});
+ setHidden(window.innerWidth<=820);
 })();
