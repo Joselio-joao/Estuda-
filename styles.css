@@ -689,7 +689,7 @@ html[data-theme="dark"] ::selection{background:#743039;color:#FFF}
  border:0;border-radius:7px;background:var(--navy);color:#fff;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer
 }
 .library-link:hover{background:#223653}
-@media(max-width:820px){.brand{display:none}}
+/* O logótipo original permanece visível também no menu lateral móvel. */
 
 
 /* Feed multimédia: exemplos de fotografia e vídeo vertical, sem cartões pesados. */
@@ -858,3 +858,61 @@ html[data-theme="dark"] .section-icon-action,
 html[data-theme="dark"] .post-community-action{color:#FF858B}
 html[data-theme="dark"] .section-icon-action:hover,
 html[data-theme="dark"] .post-community-action:hover{background:#35262A}
+
+/* Os próprios nomes são os links: texto azul, sem setas, botões ou molduras. */
+.section-title-link,.group-name-link{
+ display:inline;
+ width:auto;
+ min-height:0;
+ margin:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ color:#075CCB;
+ font:inherit;
+ font-weight:800;
+ line-height:inherit;
+ text-align:left;
+ cursor:pointer;
+}
+.section-title-link:hover,.group-name-link:hover{
+ color:#064BA6;
+ text-decoration:underline;
+ text-decoration-thickness:1px;
+ text-underline-offset:3px;
+}
+.section-title-link:focus-visible,.group-name-link:focus-visible{
+ outline:2px solid #75AEF5;
+ outline-offset:4px;
+ border-radius:2px;
+}
+html[data-theme="dark"] .section-title-link,
+html[data-theme="dark"] .group-name-link{color:#FF858B}
+html[data-theme="dark"] .section-title-link:hover,
+html[data-theme="dark"] .group-name-link:hover{color:#FFB0B4}
+.section-icon-action,.post-community-action{display:none!important}
+@media(max-width:820px){
+ .sidebar .brand{
+  display:flex!important;
+  min-height:96px!important;
+  width:100%;
+  margin:0 0 22px!important;
+  padding:0 0 10px!important;
+  justify-content:flex-start!important;
+ }
+ .sidebar .brand-logo{
+  display:block!important;
+  width:100%;
+  max-width:205px!important;
+  height:auto;
+  object-fit:contain;
+ }
+}
+/* O SVG oficial tem lettering branco e símbolo azul; a barra lateral escura
+   mantém contraste nos dois temas sem redesenhar nem filtrar a marca. */
+html[data-theme="light"] .sidebar .brand-logo,
+html[data-theme="dark"] .sidebar .brand-logo{
+ opacity:1;
+ filter:none;
+}
