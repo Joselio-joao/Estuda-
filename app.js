@@ -309,3 +309,59 @@ renderHomeDashboard();
  window.addEventListener("resize",()=>{if(window.innerWidth>820){close(false);setHidden(false)}else if(!document.body.classList.contains("sidebar-open"))setHidden(true)});
  setHidden(window.innerWidth<=820);
 })();
+
+
+// Seleção e pré-visualização local de fotos e vídeos no compositor do feed.
+(()=>{
+ const photo=document.getElementById("photo-upload");
+ const reel=document.getElementById("reel-upload");
+ const preview=document.getElementById("media-preview");
+ const status=document.getElementById("media-selection-status");
+ const publish=document.getElementById("publish-post");
+ const caption=document.getElementById("post-input");
+ if(!photo||!reel||!preview||!publish)return;
+ let selected=null;
+ let previewUrl=null;
+ const clearPreview=()=>{
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=null;selected=null;preview.replaceChildren();preview.hidden=true;
+  if(status)status.textContent="JPG, PNG ou vídeo";
+  photo.value="";reel.value="";
+ };
+ const choose=(file,type)=>{
+  if(!file)return;
+  const limit=type==="image"?5*1024*1024:18*1024*1024;
+  if(file.size>limit){if(status)status.textContent=type==="image"?"Imagem acima de 5 MB.":"Vídeo acima de 18 MB.";return}
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(file);
+  selected={file,type,url:previewUrl};
+  preview.replaceChildren();
+  const media=document.createElement(type==="image"?"img":"video");
+  media.src=previewUrl;
+  media.alt=type==="image"?"Pré-visualização da fotografia":"Pré-visualização do Reel";
+  if(type==="video"){media.controls=true;media.playsInline=true}
+  preview.append(media);preview.hidden=false;
+  if(status)status.textContent=file.name;
+ };
+ photo.addEventListener("change",()=>{reel.value="";choose(photo.files?.[0],"image")});
+ reel.addEventListener("change",()=>{photo.value="";choose(reel.files?.[0],"video")});
+ publish.addEventListener("click",()=>{
+  const text=caption?.value.trim();
+  if(!text||!selected)return;
+  const feed=document.getElementById("feed");
+  const post=feed?.firstElementChild;
+  if(!post)return;
+  const media=selected.type==="image"?document.createElement("img"):document.createElement("video");
+  media.className="post-upload-media";
+  media.src=selected.url;
+  if(selected.type==="image")media.alt="Fotografia partilhada na publicação";
+  else{media.controls=true;media.playsInline=true}
+  const author=post.querySelector(".post-author");
+  if(author)author.insertAdjacentElement("afterend",media);
+  else post.append(media);
+  post.classList.add("post-with-media");
+  selected=null;previewUrl=null;preview.replaceChildren();preview.hidden=true;
+  if(status)status.textContent="JPG, PNG ou vídeo";
+  photo.value="";reel.value="";
+ });
+})();
