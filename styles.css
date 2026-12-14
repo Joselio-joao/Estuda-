@@ -725,3 +725,7 @@ html[data-theme="dark"] ::selection{background:#743039;color:#FFF}
 [data-theme="dark"] .media-choice{color:#c3cbd6}
 [data-theme="dark"] .media-selection-status{color:#aab4c2}
 [data-theme="dark"] .photo-sheet{background:#f4f6f3;color:#33495a}
+
+.post-upload-media{display:block;width:100%;max-width:560px;max-height:520px;margin:13px 0 16px;object-fit:contain;border-radius:8px;background:#f0f2f4}
+.post-upload-media:where(video){width:min(100%,280px);aspect-ratio:9/16;object-fit:cover}
+[data-theme="dark"] .post-upload-media{background:#252a31}
