@@ -762,3 +762,68 @@ html[data-theme="dark"] ::selection{background:#743039;color:#FFF}
 [data-theme="dark"] .media-selection-status{color:#aab4c2}
 [data-theme="dark"] .feed-filter.active{background:#283342;border-color:#354356;color:#e6ebf2}
 [data-theme="dark"] .composer-meta select{color:var(--ink);background:#171d26}
+
+
+/* Navegação inteligente — comportamento móvel alinhado ao 75 Idiomas. */
+@media(max-width:820px){
+ .sidebar{
+  display:flex!important;
+  position:fixed!important;
+  inset:0 auto 0 0!important;
+  z-index:50!important;
+  width:min(300px,82vw)!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  padding:28px 18px calc(24px + env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  background:#fff!important;
+  border-right:1px solid var(--line)!important;
+  box-shadow:12px 0 32px rgba(25,39,59,.14)!important;
+  transform:translate3d(-102%,0,0)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:transform 260ms cubic-bezier(.2,.75,.25,1),visibility 260ms ease!important;
+  will-change:transform;
+ }
+ body.sidebar-open .sidebar{
+  transform:translate3d(0,0,0)!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+ }
+ body.sidebar-open{overflow:hidden}
+ .sidebar-backdrop:not([hidden]){
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:49!important;
+  background:rgba(24,34,49,.42)!important;
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+ }
+ .sidebar .brand{margin-bottom:26px}
+ .sidebar .nav-caption{margin-top:14px}
+ .sidebar .second-caption{margin-top:24px}
+ .sidebar .nav-link{min-height:46px;font-size:14px}
+ .mobile-nav{
+  transform:translate3d(0,0,0);
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transition:transform 240ms cubic-bezier(.2,.75,.25,1),opacity 180ms ease,visibility 240ms ease!important;
+  will-change:transform;
+  padding-bottom:env(safe-area-inset-bottom);
+  touch-action:pan-y;
+ }
+ body.mobile-nav-hidden .mobile-nav{
+  transform:translate3d(0,calc(100% + 24px),0)!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+ }
+ .mobile-nav button{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){
+ .sidebar,.sidebar-backdrop,.mobile-nav{transition:none!important}
+}
