@@ -23,6 +23,137 @@ function removeValue(key){try{localStorage.removeItem(key);return true}catch{not
 const THEME_KEY="estuda-plus-theme";
 function applyTheme(theme,save=false){const selected=theme==="dark"?"dark":"light";document.documentElement.dataset.theme=selected;document.documentElement.style.colorScheme=selected;const control=document.querySelector("[data-theme-toggle]");if(control){const dark=selected==="dark";control.setAttribute("aria-pressed",String(dark));control.setAttribute("aria-label",dark?"Ativar modo claro":"Ativar modo escuro");const label=control.querySelector("span");if(label)label.textContent=dark?"Modo claro":"Modo escuro";}const meta=document.getElementById("theme-color-meta");if(meta)meta.content=selected==="dark"?"#171719":"#FFFFFF";if(save)writeValue(THEME_KEY,selected);}
 applyTheme(readValue(THEME_KEY,"light"));
+
+function initEstudaResponsiveNavigation(){
+ const nav=document.querySelector(".mobile-nav");
+ const sidebar=document.getElementById("primary-sidebar");
+ const toggle=document.getElementById("menu-toggle");
+ const backdrop=document.getElementById("sidebar-backdrop");
+ if(!nav||!sidebar||!toggle||!backdrop)return;
+ let savedScrollY=0;
+ let pageLocked=false;
+ let typing=false;
+ let touchLastY=null;
+ let touchDirection=0;
+ let touchDistance=0;
+ let wheelDirection=0;
+ let wheelDistance=0;
+ const TOUCH_THRESHOLD=18;
+ const WHEEL_THRESHOLD=22;
+ const hideNav=()=>document.body.classList.add("mobile-nav-hidden");
+ const showNav=()=>{if(!typing)document.body.classList.remove("mobile-nav-hidden")};
+ const isMobile=()=>window.matchMedia("(max-width:820px)").matches;
+ const lockPage=()=>{
+  if(pageLocked)return;
+  savedScrollY=window.scrollY||window.pageYOffset||0;
+  document.body.style.position="fixed";
+  document.body.style.top="-"+savedScrollY+"px";
+  document.body.style.left="0";
+  document.body.style.right="0";
+  document.body.style.width="100%";
+  pageLocked=true;
+ };
+ const unlockPage=()=>{
+  if(!pageLocked)return;
+  document.body.style.position="";
+  document.body.style.top="";
+  document.body.style.left="";
+  document.body.style.right="";
+  document.body.style.width="";
+  pageLocked=false;
+  window.scrollTo(0,savedScrollY);
+ };
+ const closeSidebar=()=>{
+  if(!document.body.classList.contains("sidebar-open"))return;
+  document.body.classList.remove("sidebar-open");
+  toggle.setAttribute("aria-expanded","false");
+  toggle.setAttribute("aria-label","Abrir navegação");
+  sidebar.setAttribute("aria-hidden",String(isMobile()));
+  backdrop.hidden=true;
+  unlockPage();
+ };
+ const openSidebar=()=>{
+  if(!isMobile())return;
+  lockPage();
+  backdrop.hidden=false;
+  sidebar.setAttribute("aria-hidden","false");
+  document.body.classList.add("sidebar-open");
+  toggle.setAttribute("aria-expanded","true");
+  toggle.setAttribute("aria-label","Fechar navegação");
+ };
+ toggle.addEventListener("click",()=>document.body.classList.contains("sidebar-open")?closeSidebar():openSidebar());
+ backdrop.addEventListener("click",closeSidebar);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeSidebar()});
+ sidebar.querySelectorAll("[data-view]").forEach(control=>control.addEventListener("click",closeSidebar));
+ window.addEventListener("resize",()=>{
+  if(!isMobile()){
+   closeSidebar();
+   sidebar.setAttribute("aria-hidden","false");
+  }else if(!document.body.classList.contains("sidebar-open")){
+   sidebar.setAttribute("aria-hidden","true");
+  }
+ });
+ const applyTouchDelta=delta=>{
+  if(Math.abs(delta)<0.5)return;
+  const direction=delta<0?-1:1;
+  if(direction!==touchDirection){touchDirection=direction;touchDistance=0}
+  touchDistance+=Math.abs(delta);
+  if(touchDistance>=TOUCH_THRESHOLD){
+   if(direction<0)hideNav();
+   else showNav();
+  }
+ };
+ document.addEventListener("touchstart",event=>{
+  if(!event.touches||event.touches.length!==1){touchLastY=null;touchDirection=0;touchDistance=0;return}
+  touchLastY=event.touches[0].clientY;
+  touchDirection=0;
+  touchDistance=0;
+ },{passive:true});
+ document.addEventListener("touchmove",event=>{
+  if(typing||document.body.classList.contains("sidebar-open")||touchLastY===null||!event.touches||event.touches.length!==1)return;
+  const currentY=event.touches[0].clientY;
+  const delta=currentY-touchLastY;
+  touchLastY=currentY;
+  applyTouchDelta(delta);
+ },{passive:true});
+ const resetTouch=()=>{touchLastY=null;touchDirection=0;touchDistance=0};
+ document.addEventListener("touchend",resetTouch,{passive:true});
+ document.addEventListener("touchcancel",resetTouch,{passive:true});
+ window.addEventListener("wheel",event=>{
+  if(typing||document.body.classList.contains("sidebar-open")||Math.abs(event.deltaY)<0.5)return;
+  const direction=Math.sign(event.deltaY);
+  if(direction!==wheelDirection){wheelDirection=direction;wheelDistance=0}
+  wheelDistance+=Math.abs(event.deltaY);
+  if(wheelDistance>=WHEEL_THRESHOLD){
+   if(direction>0)hideNav();
+   else showNav();
+  }
+ },{passive:true});
+ const isTextEntry=element=>{
+  if(!(element instanceof HTMLElement))return false;
+  if(element.isContentEditable||element.tagName==="TEXTAREA")return true;
+  if(element.tagName!=="INPUT")return false;
+  return !["button","checkbox","radio","submit","reset","range","color","file"].includes((element.type||"text").toLowerCase());
+ };
+ document.addEventListener("focusin",event=>{
+  if(isTextEntry(event.target)){typing=true;hideNav()}
+ });
+ document.addEventListener("input",event=>{
+  if(isTextEntry(event.target)){typing=true;hideNav()}
+ });
+ document.addEventListener("focusout",event=>{
+  if(!isTextEntry(event.target))return;
+  window.setTimeout(()=>{typing=isTextEntry(document.activeElement)},0);
+ });
+ if(searchInput){
+  searchInput.addEventListener("focus",hideNav);
+  searchInput.addEventListener("input",hideNav);
+ }
+ if(isMobile())sidebar.setAttribute("aria-hidden","true");
+ else sidebar.setAttribute("aria-hidden","false");
+}
+
+initEstudaResponsiveNavigation();
 function normalizeSearch(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").trim()}
 const LIBRARY_CATALOG_URL="./data/biblioteca.json";
 let libraryCatalogRequest=null;
