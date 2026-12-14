@@ -49,23 +49,33 @@
   </div>
 </section>
 <section class="dashboard-section feed-section">
-  <div class="section-heading"><div><h2>Da comunidade</h2><p>Ideias e perguntas partilhadas por estudantes.</p></div><button class="text-link" data-view="explorar">Ver tudo →</button></div>
-  <section class="composer">
-    <div class="composer-top"><span class="avatar">EJ</span><input id="post-input" placeholder="O que estás a aprender hoje?"></div>
-    <div class="composer-bottom"><span>Partilha uma dúvida ou descoberta.</span><button class="button primary small" id="publish-post">Publicar</button></div>
+  <div class="section-heading"><div><h2>Da comunidade</h2><p>Ideias, perguntas, fotografias e vídeos de aprendizagem.</p></div><button class="text-link" data-view="explorar">Ver tudo →</button></div>
+  <section class="composer" aria-label="Criar publicação">
+    <div class="composer-top"><span class="avatar">EJ</span><input id="post-input" maxlength="600" placeholder="O que estás a aprender hoje?" aria-label="Texto da publicação"></div>
+    <div class="composer-meta"><label for="post-subject">Disciplina</label><select id="post-subject"><option value="Geral">Geral</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Informática</option><option>História</option><option>Português</option></select></div>
+    <div class="composer-bottom"><span>Partilha uma dúvida, descoberta ou resumo.</span><button class="button primary small" id="publish-post" type="button">Publicar</button></div>
     <div class="composer-media-actions" aria-label="Adicionar conteúdo multimédia">
-      <label class="media-choice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg> Foto <input id="photo-upload" type="file" accept="image/*"></label>
-      <label class="media-choice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg> Reel <input id="reel-upload" type="file" accept="video/*"></label>
-      <span id="media-selection-status" class="media-selection-status" aria-live="polite">JPG, PNG ou vídeo</span>
+      <label class="media-choice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg> Fotografia <input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      <label class="media-choice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg> Reel <input id="reel-upload" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+      <span id="media-selection-status" class="media-selection-status" aria-live="polite">Imagem até 5 MB · vídeo até 20 MB</span>
     </div>
     <div id="media-preview" class="media-preview" hidden></div>
   </section>
-  <div class="feed" id="feed">
-    <article class="post"><div class="post-author"><span class="avatar">AP</span><div><strong>Ana Paula</strong><small>Estudante · há 18 min</small></div></div><p>Estou a rever as leis de Newton. Que métodos usam para relacionar a teoria com exercícios práticos?</p><div class="post-footer"><span>Física · 12.º ano</span><button data-action="like">♡ Gostar</button></div></article>
-    <article class="post post-with-media"><div class="post-author"><span class="avatar">MC</span><div><strong>Mariana Costa</strong><small>Estudante · há 32 min</small></div></div><p>Resumo visual das fases da mitose para rever antes da avaliação.</p><div class="feed-photo-example" role="img" aria-label="Exemplo ilustrativo de fotografia educativa com esquema de biologia"><div class="photo-sheet"><span>BIOLOGIA</span><strong>MITOSE</strong><div class="cell-sequence"><i></i><i></i><i></i><i></i></div><small>Divisão celular · resumo de estudo</small></div></div><div class="post-footer"><span>Biologia · 12.º ano</span><button data-action="like">♡ Gostar</button></div></article>
-    <article class="post post-with-media"><div class="post-author"><span class="avatar">JL</span><div><strong>João Luís</strong><small>Estudante · há 45 min</small></div></div><p>Reel de 30 segundos: uma explicação rápida sobre a decomposição de forças.</p><div class="feed-reel-example" role="img" aria-label="Exemplo ilustrativo de Reel educativo em formato vertical"><div class="reel-frame"><span class="reel-kicker">FÍSICA EM 30 SEGUNDOS</span><strong>DECOMPOSIÇÃO<br>DE FORÇAS</strong><span class="reel-play" aria-hidden="true">▶</span><small>CONCEITO · EXEMPLO · REVISÃO</small></div><span class="reel-duration">0:30</span></div><div class="post-footer"><span>Física · Reel</span><button data-action="like">♡ Gostar</button></div></article>
-    <article class="post"><div class="post-author"><span class="avatar">CE</span><div><strong>Ciência & Engenharia</strong><small>Comunidade · há 1 h</small></div></div><p>Esta semana vamos partilhar recursos de matemática, física e tecnologia para preparar os próximos desafios.</p><div class="post-footer"><span>Ciência · Comunidade</span><button data-view="comunidades">Ver comunidade →</button></div></article>
+  <div class="feed-toolbar" role="group" aria-label="Filtrar publicações">
+    <button type="button" class="feed-filter active" data-feed-filter="all" aria-pressed="true">Para ti</button>
+    <button type="button" class="feed-filter" data-feed-filter="following" aria-pressed="false">A seguir</button>
+    <button type="button" class="feed-filter" data-feed-filter="school" aria-pressed="false">Escola</button>
+    <button type="button" class="feed-filter" data-feed-filter="question" aria-pressed="false">Perguntas</button>
+    <button type="button" class="feed-filter" data-feed-filter="photo" aria-pressed="false">Fotografias</button>
+    <button type="button" class="feed-filter" data-feed-filter="reel" aria-pressed="false">Reels</button>
   </div>
+  <div class="feed" id="feed" aria-live="polite">
+    <article class="post" data-feed-type="question"><div class="post-author"><span class="avatar">AP</span><div><strong>Ana Paula</strong><small>Estudante · há 18 min</small></div></div><p>Estou a rever as leis de Newton. Que métodos usam para relacionar a teoria com exercícios práticos?</p><div class="post-footer"><span>Física · 12.º ano</span><button type="button" data-action="like" aria-pressed="false">♡ Gostar</button></div></article>
+    <article class="post post-with-media" data-feed-type="photo"><div class="post-author"><span class="avatar">MC</span><div><strong>Mariana Costa</strong><small>Estudante · há 32 min</small></div></div><p>Resumo visual das fases da mitose para rever antes da avaliação.</p><div class="feed-photo-example" role="img" aria-label="Exemplo ilustrativo de fotografia educativa com esquema de biologia"><div class="photo-sheet"><span>BIOLOGIA</span><strong>MITOSE</strong><div class="cell-sequence"><i></i><i></i><i></i><i></i></div><small>Divisão celular · resumo de estudo</small></div></div><div class="post-footer"><span>Biologia · 12.º ano</span><button type="button" data-action="like" aria-pressed="false">♡ Gostar</button></div></article>
+    <article class="post post-with-media" data-feed-type="reel"><div class="post-author"><span class="avatar">JL</span><div><strong>João Luís</strong><small>Estudante · há 45 min</small></div></div><p>Uma explicação rápida sobre a decomposição de forças.</p><div class="feed-reel-example" role="img" aria-label="Exemplo ilustrativo de Reel educativo em formato vertical"><div class="reel-frame"><span class="reel-kicker">FÍSICA EM 30 SEGUNDOS</span><strong>DECOMPOSIÇÃO<br>DE FORÇAS</strong><span class="reel-play" aria-hidden="true">▶</span><small>CONCEITO · EXEMPLO · REVISÃO</small></div><span class="reel-duration">0:30</span></div><div class="post-footer"><span>Física · Reel</span><button type="button" data-action="like" aria-pressed="false">♡ Gostar</button></div></article>
+    <article class="post" data-feed-type="following"><div class="post-author"><span class="avatar">CE</span><div><strong>Ciência & Engenharia</strong><small>Comunidade · há 1 h</small></div></div><p>Esta semana vamos partilhar recursos de matemática, física e tecnologia para preparar os próximos desafios.</p><div class="post-footer"><span>Ciência · Comunidade</span><button type="button" data-view="comunidades">Ver comunidade →</button></div></article>
+  </div>
+  <p id="feed-empty" class="feed-empty" hidden>Não há publicações nesta categoria por enquanto.</p>
 </section>
 </main>
 <footer>Estuda+ <span>·</span> Protótipo inicial interactivo</footer>
