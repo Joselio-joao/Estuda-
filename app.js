@@ -145,9 +145,10 @@ function initEstudaResponsiveNavigation(){
   if(!isTextEntry(event.target))return;
   window.setTimeout(()=>{typing=isTextEntry(document.activeElement)},0);
  });
- if(searchInput){
-  searchInput.addEventListener("focus",hideNav);
-  searchInput.addEventListener("input",hideNav);
+ const navSearch=document.getElementById("search-all");
+ if(navSearch){
+  navSearch.addEventListener("focus",hideNav);
+  navSearch.addEventListener("input",hideNav);
  }
  if(isMobile())sidebar.setAttribute("aria-hidden","true");
  else sidebar.setAttribute("aria-hidden","false");
