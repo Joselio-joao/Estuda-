@@ -141,7 +141,8 @@ function buildSavedPost(item){
  post.className="post"+(item.media?" post-with-media":"");
  post.dataset.feedType=item.type==="video"?"reel":item.type==="image"?"photo":"question";
  const author=document.createElement("div");author.className="post-author";
- author.innerHTML="<span class='avatar'>EJ</span><div><strong>Estudante Estuda+</strong><small>Agora · Neste dispositivo</small></div>";
+ const identity=item.creatorType==="group"?{initials:"CE",name:"Ciência & Engenharia",kind:"Grupo · Comunidade"}:item.creatorType==="page"?{initials:"LE",name:"Liceu Eiffel",kind:"Página · Instituição"}:{initials:"EJ",name:"Estudante Estuda+",kind:"Perfil · Estudante"};
+  author.innerHTML="<span class='avatar'>"+identity.initials+"</span><div><strong>"+identity.name+"</strong><small>"+identity.kind+" · Agora</small></div>";
  post.append(author);
  if(item.text){const p=document.createElement("p");p.textContent=item.text;post.append(p)}
  if(item.media){
@@ -390,7 +391,7 @@ renderHomeDashboard();
   const text=caption.value.trim();
   if(!text&&!chosen){notify("Escreve uma mensagem ou adiciona uma fotografia/vídeo.");return}
   publish.disabled=true;
-  const record={id:Date.now()+"-"+Math.random().toString(36).slice(2,8),text,subject:subject?.value||"Geral",type:chosen?.type||"text",media:chosen?.file||null,createdAt:Date.now()};
+  const record={id:Date.now()+"-"+Math.random().toString(36).slice(2,8),text,subject:subject?.value||"Geral",type:chosen?.type||"text",media:chosen?.file||null,creatorType:document.getElementById("post-identity")?.value||"profile",createdAt:Date.now()};
   try{
    await saveFeedPost(record);
    const post=buildSavedPost(record);post.dataset.localPost="true";feed.prepend(post);
@@ -414,4 +415,30 @@ renderHomeDashboard();
   });
  });
  restoreSavedPosts();
+})();
+
+// Visualização social: estados e Reels abrem em ecrã inteiro, mantendo a autoria.
+(()=>{
+ const viewer=document.getElementById("social-viewer");
+ if(!viewer)return;
+ const author=document.getElementById("viewer-author"),kind=document.getElementById("viewer-kind"),avatar=document.getElementById("viewer-avatar"),content=document.getElementById("social-viewer-content"),caption=document.getElementById("viewer-caption");
+ let lastFocus=null;
+ const close=()=>{viewer.hidden=true;document.body.classList.remove("social-viewer-open");content.replaceChildren();if(lastFocus instanceof HTMLElement)lastFocus.focus({preventScroll:true});};
+ document.addEventListener("click",event=>{
+  if(event.target.closest("[data-close-viewer]")){close();return;}
+  const reel=event.target.closest("[data-open-reel]"),story=event.target.closest("[data-open-story]");
+  if(!reel&&!story)return;
+  lastFocus=event.target.closest("button");
+  const isReel=!!reel,name=isReel?reel.dataset.reelAuthor:story.dataset.openStory,type=isReel?reel.dataset.reelKind:(name==="O teu estado"?"O teu estado":"Estado da comunidade");
+  const initials=(name||"E").split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase();
+  author.textContent=name;kind.textContent=type+" · Estuda+";avatar.textContent=initials;
+  caption.textContent=isReel?reel.dataset.openReel:"Partilha atualizada por "+name+".";
+  content.className="social-viewer-content"+(isReel?" viewer-reel":" viewer-story");
+  const card=document.createElement("div");card.className=isReel?"viewer-reel-art":"viewer-story-art";
+  const kicker=document.createElement("small");kicker.textContent=isReel?"REEL EDUCATIVO":"ESTADO DA COMUNIDADE";
+  const title=document.createElement("strong");title.textContent=isReel?reel.dataset.openReel:(name==="O teu estado"?"O teu próximo momento começa aqui.":"Uma ideia, descoberta ou momento de aprendizagem.");
+  const hint=document.createElement("span");hint.textContent=isReel?"Vídeo demonstrativo · conteúdo de exemplo":"Pré-visualização de estado · exemplo";
+  card.append(kicker,title,hint);content.replaceChildren(card);viewer.hidden=false;document.body.classList.add("social-viewer-open");viewer.querySelector(".viewer-close")?.focus({preventScroll:true});
+ });
+ document.addEventListener("keydown",event=>{if(!viewer.hidden&&event.key==="Escape"){event.preventDefault();close();}});
 })();
