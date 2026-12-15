@@ -949,9 +949,9 @@ html[data-theme="dark"] .sidebar .brand-logo{
  #primary-sidebar{transition:none!important}
 }
 
-/* Painel lateral Estuda+: azul e branco no tema claro; preto e vermelho no escuro. */
+/* Painel lateral harmonizado com o fundo azul-marinho da marca oficial. */
 .sidebar{
- background:#0878F9!important;
+ background:#010D39!important;
  color:#FFFFFF!important;
  border-right:0!important;
 }
