@@ -948,3 +948,64 @@ html[data-theme="dark"] .sidebar .brand-logo{
 @media(prefers-reduced-motion:reduce){
  #primary-sidebar{transition:none!important}
 }
+
+/* Painel lateral Estuda+: azul e branco no tema claro; preto e vermelho no escuro. */
+.sidebar{
+ background:#0878F9!important;
+ color:#FFFFFF!important;
+ border-right:0!important;
+}
+.sidebar .brand{background:transparent!important}
+.sidebar .brand-logo{opacity:1!important;filter:none!important}
+.sidebar .nav-caption{color:#DCEBFF!important}
+.sidebar .nav-link{
+ color:#FFFFFF!important;
+ background:transparent!important;
+}
+.sidebar .nav-link svg{stroke:#FFFFFF!important}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.13)!important;color:#FFFFFF!important}
+.sidebar .nav-link.active{
+ background:rgba(4,42,112,.42)!important;
+ color:#FFFFFF!important;
+ box-shadow:inset 3px 0 #FFFFFF!important;
+}
+.sidebar .nav-link.active svg{stroke:#FFFFFF!important}
+.sidebar-note{border-color:rgba(255,255,255,.25)!important}
+.sidebar-note strong,.sidebar-note p{color:#FFFFFF!important}
+.sidebar .theme-toggle{
+ color:#FFFFFF!important;
+ background:rgba(4,42,112,.22)!important;
+ border-color:rgba(255,255,255,.28)!important;
+}
+.sidebar .theme-toggle:hover{background:rgba(4,42,112,.38)!important}
+@media(max-width:820px){
+ .sidebar{
+  background:#0878F9!important;
+  border-right:0!important;
+ }
+}
+html[data-theme="dark"] .sidebar{
+ background:#101012!important;
+ color:#FFFFFF!important;
+ border-right:1px solid #302326!important;
+}
+html[data-theme="dark"] .sidebar .nav-caption{color:#F08A90!important}
+html[data-theme="dark"] .sidebar .nav-link{color:#FFFFFF!important}
+html[data-theme="dark"] .sidebar .nav-link svg{stroke:#E0444D!important}
+html[data-theme="dark"] .sidebar .nav-link:hover{background:#28191C!important;color:#FFFFFF!important}
+html[data-theme="dark"] .sidebar .nav-link.active{
+ background:#35191E!important;
+ color:#FF858B!important;
+ box-shadow:inset 3px 0 #E0444D!important;
+}
+html[data-theme="dark"] .sidebar .nav-link.active svg{stroke:#FF858B!important}
+html[data-theme="dark"] .sidebar-note{border-color:#493035!important}
+html[data-theme="dark"] .sidebar-note strong,
+html[data-theme="dark"] .sidebar-note p{color:#F3E9EA!important}
+html[data-theme="dark"] .sidebar .theme-toggle{
+ color:#FF858B!important;
+ background:#24191C!important;
+ border-color:#593037!important;
+}
+html[data-theme="dark"] .sidebar .theme-toggle:hover{background:#382126!important}
+
