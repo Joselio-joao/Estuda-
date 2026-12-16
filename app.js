@@ -101,7 +101,7 @@ async function loadLibraryCatalog(){
  }
 }
 
-function render(view){if(!labels[view])view="inicio";pageTitle.textContent=labels[view];document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="inicio"){content.innerHTML=document.getElementById("home-template")?.innerHTML||homeMarkup();}else{const p=views[view];content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[view].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2]}content.focus({preventScroll:true});}
+function render(view){if(!labels[view])view="inicio";pageTitle.textContent=labels[view];document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="inicio"){content.innerHTML=document.getElementById("home-template")?.innerHTML||homeMarkup();}else{const p=views[view];content.innerHTML="<div class='page-heading'><p class='eyebrow'>ESTUDA+ · "+labels[view].toUpperCase()+"</p><h1>"+p[0]+"</h1><p class='lead'>"+p[1]+"</p></div>"+p[2];if(view==="explorar")content.querySelector(".page-heading")?.remove()}content.focus({preventScroll:true});}
 function homeMarkup(){return document.querySelector("#home-original")?.innerHTML||""}
 const originalHome=content.innerHTML;
 function restoreHome(){
